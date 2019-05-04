@@ -1,4 +1,7 @@
 # How To: Compile Game code
+## Primer from insideqc.com
+http://www.insideqc.com/qctut/started.shtml
+
 ## iD1 directory structure
 \\\<path>\\\<to>\\\<game>\\\
       [.exe, .dll, etc]
