@@ -2,8 +2,12 @@
 Contained within will be documentation about developing and modifying _battleMETAL_ as best I can describe.
 
 # Helpful Info
-[Code Modules](https://github.com/Subject9x/battleMETAL/wiki/Info:-3-.dat-Files)
++ [Code Modules](https://github.com/Subject9x/battleMETAL/wiki/Info:-3-.dat-Files)
 
 # How To's
-[Compile Game Code](https://github.com/Subject9x/battleMETAL/wiki/Compiling-the-Source-Code)
-
++ [Compile Game Code](https://github.com/Subject9x/battleMETAL/wiki/Compiling-the-Source-Code)
++ _Modifying Unit Stats_ (todo)
++ _Add New Mech_ (todo)
++ _Add New Vehicle_ (todo)
++ _Add New Weapon_ (todo)
++ _Edit In-Mission Menus_ (todo)
