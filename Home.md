@@ -3,6 +3,9 @@ Contained within will be documentation about developing and modifying _battleMET
 
 # Helpful Info
 + [Code Modules](https://github.com/Subject9x/battleMETAL/wiki/Info:-3-.dat-Files)
++ _Code Layout_ (todo)
++ _Player Spawn Flow_ (todo)
++ _Unit Code/Data Structure_ (todo)
 
 # How To's
 + [Compile Game Code](https://github.com/Subject9x/battleMETAL/wiki/Compiling-the-Source-Code)
