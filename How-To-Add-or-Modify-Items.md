@@ -1,7 +1,6 @@
-# **How To - Add / Modify Items**
 This article covers how to add or modify items in battleMETAL. ‘Items’ are a catch-all for describing both Weapons and Equipment because there is a code distinction between the two, however both are used by the hardpoint system. Items are attached to units via hardpoints, the hardpoints are defined in the unit’s data_ file. 
 
-## **Item Data Setup**
+# **Item Data Setup**
 
 Data for items are kept in the following folder:
 _(code root)/common/data/items/_
@@ -14,7 +13,7 @@ _data_ini_weapon_emp_(){ ... };_
 
 This function is where all the item data is loaded onto the item being spawned by the game code. Data is organized by use, and labelled with comments for clarity.
 
-## **Just Modifications**
+# **Just Modifications**
 
 **[WARN]** _back up your /id1/progs.dat and /id1/csqc.dat files before compiling any changes you make in Quake C!_
 
@@ -24,7 +23,7 @@ This function is where all the item data is loaded onto the item being spawned b
 
 If you are just modifying existing item data, then simply changing values here will suffice. To test your changes, you must recompile _progs.dat_ and _csqc.dat_ because the data is stored in Quake C. Once you compile, your changes will be seen when you fire up _battleMETAL.exe_. 
 
-## **Adding New Items**
+# **Adding New Items**
 
 **[WARN]** _There is a maximum limit of 256 unique items that can be in the game, this limit is found in /common/data/data_values_game.qc_
 
@@ -43,7 +42,7 @@ Next there’s 1 major variable that needs to be updated for new items:
 * **self.**_data_idx_ 
 This is used by the game as a _unique identifier_ (UID) for the item, this **must** be unique. The easiest way to keep track is to look at _/common/data/items/uid_items.qc_ to find the next unique number to assign to your new item.
 
-## **Initialize the Item Data**
+# **Initialize the Item Data**
 
 First we’ll take a look at the main ini function where most of the Item data is kept. Go to the function named _data_ini_(your new item)_. You must have the following variables set with your desired values in order for the item to work properly. This article uses _/common/data/items/weapons/data_emp.qc_ as the example values.
 
@@ -115,7 +114,7 @@ First we’ll take a look at the main ini function where most of the Item data i
 * ._techLevel_ = 2;
   * A sort of meta-data element, currently not implemented. Originally this was part of the multiplayer code designed to limit equipment access.    
 
-## **Define the Attack function behavior**
+# **Define the Attack function behavior**
 The next step is to define the ‘fire’ or ‘attack’ behavior for the item. This function is called every time the unit or Player makes the ‘fire’ command. 
 
 **[INFO]** _any item with DMG MSC is treated as ‘Equipment’ and any ‘fire’ function given to them is called immediately on-spawn and never again._
@@ -134,7 +133,7 @@ This is where you will put all the behavior for when the item is ‘fired.’
 
 There are few major sections to the _attack_ function that are important to almost every item.
 
-### **Does an item require energy to fire?**
+## **Does an item require energy to fire?**
 As seen with most of the original Energy weapons in _battleMETAL_, some weapons require the Unit have a required amount of energy stored before the weapon can be fired. The _EMP_ is a good example, it requires the Unit to have 266.7 Energy available before it can fire. After during the fire function, this amount of Energy is also subtracted from the Unit’s total Energy. If the Unit does not have enough Energy to fire, the _EMP_ cannot be fired.
     
 This effect is achieved using the following function you should put at the top of the _attack_ function block:
@@ -142,7 +141,7 @@ if( !_ctrl_weapon_checkEnergy()_ ){ return;}
 
 This will prevent the item from firing if the Unit does not have the energy amount prescribed in the weapon’s _ini_ value of **self**._energyRate_.
     
-### **Ammo in the magazine**
+## **Ammo in the magazine**
  Next we have the ammo-tracking function. Most items have a form of ammo and a time it takes to reload. To enable this functionality in your new weapon, you simply invoke the following function:
  
 _ctrl_weapon_updateAmmo_( **FALSE**, 1.75 );
@@ -157,10 +156,10 @@ This takes 2 main arguments - _burstFire_, and _burstRate_.
 Other than these 2 values, the function takes care of the rest of the item state-management.
 Now that we have item management out of the way, we can move to actually executing the shot code itself.
 
-### **Setting up the shot**
+## **Setting up the shot**
 The last step for defining the _attack_ function for your new item is filling out any damage-dealing behavior, projectile spawning, or special effects.
 
-### **Taking Aim**
+## **Taking Aim**
 battleMETAL takes care of the heavy lifting for you with a specific function called:
 _ctrl_weapon_fireOffset();_
 
@@ -202,7 +201,7 @@ These values are then accessible till the end of the function call, after that t
 
 **[WARN]** _do not rely on these globals to hold their value at all after you use them in the current function._
 
-### _The Item spawns a projectile_
+## _The Item spawns a projectile_
 To have the item spawn a projectile, the following steps need to be taken:
 * Check for projectile function if( **self**._data_ini_projectile_ )
   * This is a safety check to make sure you wired this up correctly.
@@ -214,7 +213,7 @@ To have the item spawn a projectile, the following steps need to be taken:
     * Populates the global _NEWSHOT _as the new projectile.
   * The new projectile can be further customized by calling _NEWSHOT _after the ini_ function.
 
-### _Wait, item doesn’t need a projectile!_
+## _Wait, item doesn’t need a projectile!_
 That’s cool too; this is what’s called a ‘hitscan’ shot then, where the shot instantly hits whatever is at the FIRE_ENDPOINT of the shot. To set this up, we just call t_damage directly -
   
   _t_damage_ ( **entity** trg, **entity** inflictor, **entity** attacker, **float** _dmg_amt_, **float** dmg_type, **vector** dmg_point, **vector** force );
@@ -243,11 +242,11 @@ That’s cool too; this is what’s called a ‘hitscan’ shot then, where the 
         
 **[INFO]** _best example of the above code is either the data_light_laser.qc or data_light_atc.qc weapons._
 
-### _How about special effects?_
+## _How about special effects?_
     Using other weapon files as examples, you can also have sound and particle effects triggered in this code. Both systems use different function sets which are outside the scope of this article. There are numerous examples within the existing weapon files to understand the basics of doing special effects.
 
 
-## **Define the Update function behavior**
+# **Define the Update function behavior**
 Remember this variable in your item’s _ini_ function?
 **self**._think_ = _default_weapon_think_ ;
 This defines the update function for the item during gameplay. The controlling code calls this function for every item the unit has, and on every frame (meaning very frequently).
@@ -263,7 +262,7 @@ Now that you’ve defined the function, make sure to assign this function to the
 
 If you still want the default reload code in your custom think, you can just copy the code in _default_weapon_think_ and past it into your new function. Other than that, the sky's the limit for adding behavior. To get the player entity in this function you can just call **self**._owner_.
 
-## **Wiring the Item into Place**
+# **Wiring the Item into Place**
 The last step for creating your item data is to get this wired into the game data system. Remember the **data_idx** variable from the top of the file? This is why it needed to be unique. To make your new item available for play, you must complete the following steps:
 1. _common/data/item/uid_items.qc_
 
