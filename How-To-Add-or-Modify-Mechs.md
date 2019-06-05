@@ -35,9 +35,9 @@ This is used by the game as a unique identifier for the mech, this must be uniqu
   * Used by the game for display purposes. Doesn’t have to be unique, though best-practice is to make it unique.
 
 * `self.vec_size`
-  * Used by game for sorting and AI reaction purposes. Think of it as an abstract weight-class system. 
-**[WARN]** _min size of 1_        
-**[WARN]** _max size of 3_
+  * Used by game for sorting and AI reaction purposes. Think of it as an abstract weight-class system.
+    * _min size of 1_        
+    * _max size of 3_
 
 * `self.max_health`
   * total health of the _center torso_ of the unit. All units _die_ when their center torso health = 0!
