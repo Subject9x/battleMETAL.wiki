@@ -13,12 +13,6 @@ Inside the definition file, the data for a mech is contained in a ini function:
 This function is where all the mech data is loaded onto the mech being spawned by the game code. Data is organized by use, and labelled with comments for clarity.
 
 # **Just Modifications**
-**[WARN]** _back up your `**/id1/progs.dat**` and `**/id1/csqc.dat**` files before compiling any changes you make in Quake C!_
-
-**[WARN]** _back up a copy of any .qc files you work on._
-
-**[INFO]** _if you are using the git source control tools, you can just keep your code in a side branch and you won’t have to backup files anywhere._
-
 If you are just modifying existing mech data, then simply changing values here will suffice. To test your changes, you must recompile _progs.dat_ and _csqc.dat_ because the data is stored in Quake C. Once you compile, your changes will be seen when you fire up _battleMETAL.exe._ 
 
 # **Adding New Mechs**
