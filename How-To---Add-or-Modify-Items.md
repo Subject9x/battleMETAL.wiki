@@ -1,8 +1,6 @@
 battleMETAL Beta v1.0.0
 05.28.2019
 Peter Roohr
-
-# **How To - Add / Modify Items**
     This article covers how to add or modify items in battleMETAL. ‘Items’ are a catch-all for describing both Weapons and Equipment because there is a code distinction between the two, however both are used by the hardpoint system. Items are attached to units via hardpoints, the hardpoints are defined in the unit’s data_ file. 
 Item Data Setup
 
