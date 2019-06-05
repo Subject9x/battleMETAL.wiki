@@ -1,6 +1,7 @@
 # **How To - Add / Modify Items**
 This article covers how to add or modify items in battleMETAL. ‘Items’ are a catch-all for describing both Weapons and Equipment because there is a code distinction between the two, however both are used by the hardpoint system. Items are attached to units via hardpoints, the hardpoints are defined in the unit’s data_ file. 
-Item Data Setup
+
+## **Item Data Setup**
 
 Data for items are kept in the following folder:
 _(code root)/common/data/items/_
@@ -38,15 +39,16 @@ This next process will take you through the steps of adding a brand new item to 
   * _data_attack_emp__ to _data_attack_(your new item)__
   * _data_update_emp__ to _data_update_(your new item)__
 
-Next there’s 1 major variable that needs to be updated for new items: **self.**_data_idx_ 
-This is used by the game as a unique identifier for the item, this must be unique. The easiest way to keep track is to look at _/common/data/items/uid_items.qc_ to find the next unique number to assign to your new item.
+Next there’s 1 major variable that needs to be updated for new items: 
+* **self.**_data_idx_ 
+This is used by the game as a _unique identifier_ (UID) for the item, this **must** be unique. The easiest way to keep track is to look at _/common/data/items/uid_items.qc_ to find the next unique number to assign to your new item.
 
 ## **Initialize the Item Data**
 
 First we’ll take a look at the main ini function where most of the Item data is kept. Go to the function named _data_ini_(your new item)_. You must have the following variables set with your desired values in order for the item to work properly. This article uses _/common/data/items/weapons/data_emp.qc_ as the example values.
 
 ._data_idx_ = 2;  
-The main unique ID for the item. All items share the same number set for IDs, regardless of type. 
+    * The main unique ID for the item. All _ITEMS_ share the same number sequence.
 
 * ._w_name_ = "<name>";
   * Game name for the item, this is for the Player.
