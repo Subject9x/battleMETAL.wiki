@@ -243,8 +243,9 @@ That’s cool too; this is what’s called a ‘hitscan’ shot then, where the 
 **[INFO]** _best example of the above code is either the data_light_laser.qc or data_light_atc.qc weapons._
 
 ## _How about special effects?_
-    Using other weapon files as examples, you can also have sound and particle effects triggered in this code. Both systems use different function sets which are outside the scope of this article. There are numerous examples within the existing weapon files to understand the basics of doing special effects.
+Using other weapon files as examples, you can also have sound and particle effects triggered in this code. 
 
+Both systems use different function sets which are outside the scope of this article. There are numerous examples within the existing weapon files to understand the basics of doing special effects.
 
 # **Define the Update function behavior**
 Remember this variable in your item’s _ini_ function?
