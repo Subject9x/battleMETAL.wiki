@@ -3,13 +3,13 @@ This article covers how to add or modify items in battleMETAL. ‘Items’ are a
 Item Data Setup
 
 Data for items are kept in the following folder:
-    <code root>/common/data/items/
+_(code root)/common/data/items/_
 
 Every item has a definition file that looks something like this:
-    Data_emp.qc
+_Data_emp.qc_
 
 Inside the definition file, the data for a item is contained in a ini function:
-    data_ini_weapon_emp_(){ ... };
+_data_ini_weapon_emp_(){ ... };_
 
 This function is where all the item data is loaded onto the item being spawned by the game code. Data is organized by use, and labelled with comments for clarity.
 
