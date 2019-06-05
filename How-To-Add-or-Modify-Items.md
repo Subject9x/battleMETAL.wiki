@@ -113,7 +113,7 @@ The main unique ID for the item. All items share the same number set for IDs, re
 * ._techLevel_ = 2;
   * A sort of meta-data element, currently not implemented. Originally this was part of the multiplayer code designed to limit equipment access.    
 
-### **Define the Attack function behavior**
+## **Define the Attack function behavior**
 The next step is to define the ‘fire’ or ‘attack’ behavior for the item. This function is called every time the unit or Player makes the ‘fire’ command. 
 
 **[INFO]** _any item with DMG MSC is treated as ‘Equipment’ and any ‘fire’ function given to them is called immediately on-spawn and never again._
