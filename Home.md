@@ -12,5 +12,5 @@ Contained within will be documentation about developing and modifying _battleMET
 + _Modifying Unit Stats_ (todo)
 + _Add New Mech_ (todo)
 + _Add New Vehicle_ (todo)
-+ [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To---Add-or-Modify-Items)
++ [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Items)
 + _Edit In-Mission Menus_ (todo)
