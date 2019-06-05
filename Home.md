@@ -10,7 +10,7 @@ Contained within will be documentation about developing and modifying _battleMET
 # How To's
 + [Compile Game Code](https://github.com/Subject9x/battleMETAL/wiki/Compiling-the-Source-Code)
 + _Modifying Unit Stats_ (todo)
-+ _Add New Mech_ (todo)
++ [Add New Mech](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Mechs) **WIP**
 + _Add New Vehicle_ (todo)
 + [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Items)
 + _Edit In-Mission Menus_ (todo)
