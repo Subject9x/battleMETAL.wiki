@@ -221,22 +221,17 @@ Each hardpoint is defined using the following function call:
 
 # **Make Functional**
 The last step for creating your mech data is to get this wired into the game data system. Remember the data_idx variable from the top of the file? This is why it needed to be unique. To make your new mech available for play, you must complete the following steps:
-    * `common/data/data_system.qc`
-
-    * Locate the function:
-      * `void() initialize_data_mech ={....}`
-
-    * You will see a bunch of SWITCH: CASE blocks, each one calling a specific data_ini_<mech> function. 
-    * To get your mech on the list, simply add a new block above the DEFAULT case like so
- 
+* `common/data/data_system.qc`
+* Locate the function:
+  * `void() initialize_data_mech ={....}`
+    * You will see a bunch of `SWITCH: CASE` blocks, each one calling a specific `data_ini_(mech)` function. 
+    * To get your mech on the list, simply add a new block above the `DEFAULT` case like so
       * `Case <your mech id>:
              data_ini_<your mech>_();
               Break;`
-
         * The break; is very important, this should always be at the end of any of your new Case statements. This allows the code to leave the function early, without having to check any other cases.
 
 And that’s it for adding new Mech Data.
-
 Now post it online, and celebrate!
 
 **[INFO]** _for adding or modifying mech HUD data, please see the appropriate article._
