@@ -2,18 +2,18 @@ This article covers how to add a new playable mech to the game. This article als
 
 # **Mech Data Setup**
 
-Data for mechs are kept in the following folder: _(code root)/common/data/mechs/_
+Data for mechs are kept in the following folder: `(code root)/common/data/mechs/`
 
 Every mech has a definition file that looks something like this:
-_Data_balaket.qc_
+`Data_balaket.qc`
 
 Inside the definition file, the data for a mech is contained in a ini function:
-_data_ini_balaket_(){ ... };_
+`data_ini_balaket_(){ ... };`
 
 This function is where all the mech data is loaded onto the mech being spawned by the game code. Data is organized by use, and labelled with comments for clarity.
 
 # **Just Modifications**
-**[WARN]** _back up your **/id1/progs.dat** and **/id1/csqc.dat** files before compiling any changes you make in Quake C!_
+**[WARN]** _back up your `**/id1/progs.dat**` and `**/id1/csqc.dat**` files before compiling any changes you make in Quake C!_
 
 **[WARN]** _back up a copy of any .qc files you work on._
 
@@ -22,34 +22,34 @@ This function is where all the mech data is loaded onto the mech being spawned b
 If you are just modifying existing mech data, then simply changing values here will suffice. To test your changes, you must recompile _progs.dat_ and _csqc.dat_ because the data is stored in Quake C. Once you compile, your changes will be seen when you fire up _battleMETAL.exe._ 
 
 # **Adding New Mechs**
-**[WARN]** _There is a maximum limit of 256 unique mechs that can be in the game, this limit is found in /common/data/data_values_game.qc_
+**[WARN]** _There is a maximum limit of 256 unique mechs that can be in the game, this limit is found in `/common/data/data_values_game.qc_`
 
 This next process will take you through the steps of adding a brand new mech to the game. This will involve doing some level of coding but I’ve tried to keep the amount as low as possible. Let’s start by going to the following folder:
-_(code root)/common/data/mechs/_
+`(code root)/common/data/mechs/`
 
-* Then copy the file _data_balaket.qc_, this is the quick way of standing up a new mech file.
-* Rename this copy to _data_(your new mech).qc_.
+* Then copy the file `data_balaket.qc`, this is the quick way of standing up a new mech file.
+* Rename this copy to `data_(your new mech).qc`.
 * Open this new file.
 * Change the function name from 
-  * _data_ini_balaket__ to _data_ini_(your new mech)__
+  * `data_ini_balaket_` to `data_ini_(your new mech)_`
 
 Next there’s 1 major variable that needs to be updated for new mechs:
-**self**._data_idx_
-This is used by the game as a unique identifier for the mech, this must be unique. The easiest way to keep track is to look at _/common/data/mechs/uid_mechs.qc_ to find the next unique number to assign to your new mech.
+`self.data_idx`
+This is used by the game as a unique identifier for the mech, this must be unique. The easiest way to keep track is to look at `/common/data/mechs/uid_mechs.qc` to find the next unique number to assign to your new mech.
 
-* ._vec_name_
+* `self.vec_name`
   * Used by the game for display purposes. Doesn’t have to be unique, though best-practice is to make it unique.
 
-* ._vec_size_
+* `self.vec_size`
   * Used by game for sorting and AI reaction purposes. Think of it as an abstract weight-class system. 
 **[WARN]** _min size of 1_        
 **[WARN]** _max size of 3_
 
-* ._max_health_
+* `self.max_health`
   * total health of the _center torso_ of the unit. All units _die_ when their center torso health = 0!
 
-* ._mins_
-* ._maxs_
+* `self.mins`
+* `self.maxs`
   * These two variables define the collider size of the unit in-game. _Quake_ uses 2 vector variables for collision size described as:
     * mins = ‘ -X -Y -Z’
     * maxs = ‘ X Y Z’
@@ -58,30 +58,31 @@ This is used by the game as a unique identifier for the mech, this must be uniqu
        * Z / -Z = Height and Depth of the bounding box.
 
 Quake uses _Axis-Aligned Bounding Boxes_ (AABB) for its collision detection. What does this mean for _battleMETAL_? It means all units are encased in boxes for collisions, and only ever boxes. The axis-aligned part means those boxes never rotate. The end result is that a ‘correctly’ sized box has the X and Y values equal to each other and split between positive/negative. 
-Example: _data_balaket.qc_
-     * **self**._mins_ = ‘ -14 -14 -35 ’;
-     * **self**._maxs_ = ‘ 14 14 16 ’;
+
+Example: `data_balaket.qc`
+     * `self.mins = ‘ -14 -14 -35 ’;`
+     * `self.maxs = ‘ 14 14 16 ’;`
      * This equates to a bounding box that is 28 units wide, 28 units deep, and 51 units tall.
 
-* ._energyMax_
+* `self.energyMax`
   * **Max** amount of _Energy_ the unit can have.
 
-* ._energyRate_
+* `self.energyRate`
   * the amount of _Energy_ **gained** every _frame_ when the unit can recharge.
 
-* ._shieldMax_
+* `self.shieldMax`
   * **Max** amount of _shields_ the unit can charge up.
 
-* ._shieldRate_
+* `self.shieldRate`
   * the amount of _Shield_ the unit can charge every _frame_
 
-* ._radar_range_
+* `self.radar_range`
   * range in _game-units_ of the unit's radar.
 
-* ._w_firetime_
+* `self.w_firetime`
   * This defines the lock-on time in seconds for the mech to acquire a lock on a hostile target. For players this value is straight, only modified if the player takes a piece of equipment. For AI, this will be adjusted by the AI system based on game difficulty and AI skill rank.
 
-* ._spreadDefault_
+* `self.spreadDefault'
   * This defines the base-line convergence for the unit. The following are allowable values for this variable:
     * ACCURACY_SKIRMISH
     * ACCURACY_SNIPER
@@ -90,23 +91,23 @@ Example: _data_balaket.qc_
     * ACCURACY_PRIMITVE
     * The exact value of each can be found in common/data/data_values_game.qc
 
-* ._m_fspeed_
+* `self.m_fspeed`
   * unit's **max** _forward_ speed.
 
-* ._m_sspeed_
+* `self.m_sspeed`
   * unit's **max** _strafe_ speed, factors in whenever moving left-or-right.
 
-* ._m_bspeed_
+* `self.m_bspeed`
   * unit's **max** _reverse_ speed.
 
-* ._m_maccel_
+* `self.m_maccel`
   * unit's _speed key_ accleration. _Quake_ has a 'run' mechanic when pressing (usually) shift, this is the value that determines the multiplier to the unit's speed while 'running.
 
-* ._yaw_speed_
+* `self.yaw_speed`
   * **AI Only** 
   * references the _Quake_ builtin variable. This is used to determine how quickly an AI can rotate.
 
-* ._turret_yaw_speed_
+* `self.turret_yaw_speed`
   * **AI Only**
   * This determines how quickly an AI can rotate _its turret / torso components_
 
@@ -115,76 +116,65 @@ This section details how to create mech parts, some of which your new mech requi
 
 ## _3 Primary pieces_
 The new mech requires the following 3 pieces to be created, no exceptions
-Center Torso
-Legs
-Camera
+* _Center Torso_
+* _Legs_
+* _Camera_
 
-All Mech parts are created using the following function call, you can see this in data_balaket.qc
+All Mech parts are created using the following function call, you can see this in _data_balaket.qc_
 
-data_ini_unitPiece_();
-    This function takes the following parameters in the listed order:
-        partId, model_path, max_health, offset_from_center, parent_piece, target_piece.
+`data_ini_unitPiece_();`
+* This function takes the following parameters in the listed order:
+  * **partTypeId**
+    * This is a specific value, and you should keep these unique. The following are the acceptable values and its case-sensitive.
+      * M_TOR_CENTER
+      * M_TOR_LEFT
+      * M_TOR_RIGHT
+      * M_ARM_LEFT
+      * M_ARM_RIGHT
+      * M_LEGS
+    * The game uses this value when locating parts on a unit.
 
-    Part ID
-        This is a specific value, and you should keep these unique. The following are the acceptable values and its case-sensitive.
-        M_TOR_CENTER
-        M_TOR_LEFT
-        M_TOR_RIGHT
-        M_ARM_LEFT
-        M_ARM_RIGHT
-        M_LEGS
+  * **Model Path**
+    * This is a string, which defines the file path of the 3d model you’d like to use for this part. _battleMETAL_ uses separate files for its mech pieces and so when defining each piece of your mech - you’ll need a model for it.
 
-        The game uses this value when locating parts on a unit.
+  * **Max Health**
+    * Defines the maximum allowable health for this part. New copies of this unit get this value for the unit piece at the start. Current health stats are balanced against existing Weapon damage characteristics, modifying these values will affect overall gameplay experience.
 
-    Model Path
-        This is a string, which defines the file path of the 3d model you’d like to use for this part. battleMETAL uses separate files for its mech pieces and so when defining each piece of your mech - you’ll need a model for it.
+  * **Offset from Center**
+    * This is a vector, as defined by single quotes and 3 decimal numbers - ‘ X Y Z ’.
+    * these are game units for how far from the center of the unit the mech piece will be. 
+      * Positive X is Right-side and Negative X is Left-side.
+      * Y is up and down.
+      * Positive Z is Forwards and Negative Z is Backwards.
+    * The game will automatically rotate the component around the center of the unit it is attached to, so you don’t need to worry about fine-tuning angles. The game also does not put any collision on these models, so they can overlap to any degree desired without causing issues either.
 
-    Max Health
-        Defines the maximum allowable health for this part. New copies of this unit get this value for the unit piece at the start. Current health stats are balanced against existing Weapon damage characteristics, modifying these values will affect overall gameplay experience.
+  * **Parent Piece**
+    * This is the parent part you want to attach the part to. In this context, self is the main unit, anything attaching to the center torso, you pass in self. The code still requires defining a center torso piece for cosmetic purposes, but functionally there’s no difference on a mech between the center torso and the unit itself.
+   * When creating arm pieces, you would instead use `.torsoLeft` or `.torsoRight`. 
 
+**[INFO]** _If you are thinking of making a mech with no side torsos, then you should treat the side torso pieces as arms and do not mount arms themselves._
+* `data_ini_unitPiece_( M_TOR_LEFT, “the/mechs/arm_model”, …)`
 
+**[INFO]** _if you want any mech component to not have a model, simply pass in “q3mdl/testball.md3” as your model and set the offsets to ‘hide’ the ball model inside another mesh._
 
+  * **Target Piece**
+    * Finally, the last parameter. This is the target variable that this piece will occupy on the unit. Similar to the parent_piece parameter, in this case, you are telling the game which part slot on the unit this piece will occupy. The following are the allowable values and their mappings:
+      * `.torsoCenter`
+      * `.torsoLeft`
+      * `.torsoRight`
+      * `.armLeft`
+      * `.armRight`
+      * `.legs`
+**[WARN]** _you must have the preceding ‘.’ before the name of the slot always._
 
-    Offset from Center
-        This is a vector, as defined by single quotes and 3 decimal numbers - ‘ X Y Z ’.
-        These are game units for how far from the center of the unit the mech piece will be. 
-Positive X is Right-side and Negative X is Left-side.
-Y is up and down.
-Positive Z is Forwards and Negative Z is Backwards.
+# **Mech Parts - The Camera**
+**[WARN]** _all units must have 1 and only 1 camera piece._
 
-        The game will automatically rotate the component around the center of the unit it is attached to, so you don’t need to worry about fine-tuning angles. The game also does not put any collision on these models, so they can overlap to any degree desired without causing issues either.
+The camera is a unique mech piece that defines where the Player’s view will be when the Player is controlling the unit. The camera uses a special function `data_ini_camera()`. The only value you are allowed to modify is the _offset_from_center_. 
 
-    Parent Piece
-        This is the parent part you want to attach the part to. In this context, self is the main unit, anything attaching to the center torso, you pass in self. The code still requires defining a center torso piece for cosmetic purposes, but functionally there’s no difference on a mech between the center torso and the unit itself.
+Once you have all the mech pieces filled out, we can move on to adding Hardpoints to the mech.
 
-        When creating arm pieces, you would instead use self.e_tor_l or self.e_tor_r. 
-
-        [INFO] If you are thinking of making a mech with no side torsos, then you should treat the side torso pieces as arms and do not mount arms themselves.
-            data_ini_unitPiece_( M_TOR_LEFT, “the/mechs/arm_model”, …)
-
-[INFO] if you want any mech component to not have a model, simply pass in “q3mdl/testball.md3” as your model and set the offsets to ‘hide’ the ball model inside another mesh.
-
-Target Piece
-        Finally, the last parameter. This is the target variable that this piece will occupy on the unit. Similar to the parent_piece parameter, in this case, you are telling the game which part slot on the unit this piece will occupy. The following are the allowable values and their mappings:
-.e_tor_c
-.e_tor_l
-.e_tor_r
-.e_arm_l
-.e_arm_r
-.e_legs
-
-    [WARN] you must have the preceding ‘.’ before the name of the slot always.
-
-    Once you have all the mech pieces filled out, we can move on to adding Hardpoints to the mech.
-
-
-
-Mech Parts - The Camera
-    [WARN] all units must have 1 and only 1 camera piece. 
-
-    The camera is a unique mech piece that defines where the Player’s view will be when the Player is controlling the unit. The camera uses a special function data_ini_camera(). The only value you are allowed to modify is the offset_from_center. 
-
-Hardpoints - Explained
+# **Hardpoints - Explained**
     The next step to creating your own mech data is to define the hardpoints for the mech. Hardpoints are the equipment slots that a unit in battleMETAL possess in order to use weapons and modules. A unit must have at least 1 hardpoint defined IF you want that unit to mount any weapon/item in the game, no exceptions. 
 
     [INFO] you can make ‘unarmed’ units as well, just don’t define any hardpoints, and make sure the unit is never given any weapons.
