@@ -82,7 +82,7 @@ Example: `data_balaket.qc`
 * `self.w_firetime`
   * This defines the lock-on time in seconds for the mech to acquire a lock on a hostile target. For players this value is straight, only modified if the player takes a piece of equipment. For AI, this will be adjusted by the AI system based on game difficulty and AI skill rank.
 
-* `self.spreadDefault'
+* `self.spreadDefault`
   * This defines the base-line convergence for the unit. The following are allowable values for this variable:
     * ACCURACY_SKIRMISH
     * ACCURACY_SNIPER
@@ -90,6 +90,7 @@ Example: `data_balaket.qc`
     * ACCURACY_LOWTECH
     * ACCURACY_PRIMITVE
     * The exact value of each can be found in common/data/data_values_game.qc
+    * type the value exactly as it appears above, this is a `float` var, not a `string`.
 
 * `self.m_fspeed`
   * unit's **max** _forward_ speed.
@@ -155,7 +156,7 @@ All Mech parts are created using the following function call, you can see this i
 **[INFO]** _If you are thinking of making a mech with no side torsos, then you should treat the side torso pieces as arms and do not mount arms themselves._
 * `data_ini_unitPiece_( M_TOR_LEFT, “the/mechs/arm_model”, …)`
 
-**[INFO]** _if you want any mech component to not have a model, simply pass in “q3mdl/testball.md3” as your model and set the offsets to ‘hide’ the ball model inside another mesh._
+**[INFO]** _if you want any mech component to not have a model, simply pass in `“q3mdl/testball.md3”` as your model and set the offsets to ‘hide’ the ball model inside another mesh._
 
   * **Target Piece**
     * Finally, the last parameter. This is the target variable that this piece will occupy on the unit. Similar to the parent_piece parameter, in this case, you are telling the game which part slot on the unit this piece will occupy. The following are the allowable values and their mappings:
@@ -165,86 +166,78 @@ All Mech parts are created using the following function call, you can see this i
       * `.armLeft`
       * `.armRight`
       * `.legs`
+
 **[WARN]** _you must have the preceding ‘.’ before the name of the slot always._
 
 # **Mech Parts - The Camera**
-**[WARN]** _all units must have 1 and only 1 camera piece._
+**[WARN]** _all units **must have 1** and only 1 camera piece._
 
 The camera is a unique mech piece that defines where the Player’s view will be when the Player is controlling the unit. The camera uses a special function `data_ini_camera()`. The only value you are allowed to modify is the _offset_from_center_. 
 
 Once you have all the mech pieces filled out, we can move on to adding Hardpoints to the mech.
 
 # **Hardpoints - Explained**
-    The next step to creating your own mech data is to define the hardpoints for the mech. Hardpoints are the equipment slots that a unit in battleMETAL possess in order to use weapons and modules. A unit must have at least 1 hardpoint defined IF you want that unit to mount any weapon/item in the game, no exceptions. 
+The next step to creating your own mech data is to define the hardpoints for the mech. Hardpoints are the equipment slots that a unit in battleMETAL possess in order to use weapons and modules. A unit **must have at least 1 ** hardpoint defined IF you want that unit to mount any weapon/item in the game, no exceptions. 
 
-    [INFO] you can make ‘unarmed’ units as well, just don’t define any hardpoints, and make sure the unit is never given any weapons.
+**[INFO]** _you can make ‘unarmed’ units as well, just don’t define any hardpoints, and make sure the unit is never given any weapons.
 
-    [WARN] maximum allowable hardpoints is 9.
+**[WARN]** _ **maximum** allowable hardpoints is 9._
 
-    Each hardpoint is defined using the following function call:
-data_ini_unitHardpoint_X( ParentId, offsetFromParent, adjustAngles, hardpointSize, hardpointType);
+Each hardpoint is defined using the following function call:
+* `data_ini_unitHardpoint_X( ParentId, offsetFromParent, adjustAngles, hardpointSize, hardpointType);`
 
-Parent Id
-    Similar to the field from data_ini_unitPiece_. This defines which unit part the hardpoint is attached to. Ideally whichever part you assign this to, you’ve defined above it using the previous section.
+  * **Parent Id**
+    * Similar to the field from `data_ini_unitPiece_`. This defines which unit part the hardpoint is attached to. Ideally whichever part you assign this to, you’ve defined above it using the previous section.
     
-Offset From Parent
-        This is a vector, as defined by single quotes and 3 decimal numbers - ‘ X Y Z ’.
-        These are game units for how far from the center of the unit part the hardpoint will be. 
-Positive X is Right-side and Negative X is Left-side.
-Y is up and down.
-Positive Z is Forwards and Negative Z is Backwards.
+  * **Offset From Parent**
+    * This is a vector, as defined by single quotes and 3 decimal numbers - ‘ X Y Z ’.
+    * These are game units for how far from the center of the unit part the hardpoint will be. 
+      * Positive X is Right-side and Negative X is Left-side.
+      * Y is up and down.
+      * Positive Z is Forwards and Negative Z is Backwards.
 
+  * **Adjust Angles**
+    * This is a vector, as defined by single quotes and 3 decimal numbers - ‘ X Y Z’.
+    * These values are degrees of rotation to be applied to the weapon placed in this hardpoint.
+      * X = pitch.
+      * Y = yaw.
+      * Z = roll.
+        * These values are optional and mostly for cosmetic purposes. A value of ‘0 0 0’ is completely acceptable for making no adjustment.
 
+  * **Hardpoint Size**
+    * This value defines the maximum allowed Size of equipment to place in the hardpoint.
+    * Every weapon has a Size value for balancing purposes. If a weapon is larger than the Size of the hardpoint, then the weapon cannot be mounted to this hardpoint.
 
+  * **Hardpoint Type**
+    * This value defines the types of weapons that can be mounted to the hardpoint.
+    * Every weapon has a Type value for balancing and game purposes.If a weapon’s type is not included in the hardpoint’s allowable types, then the weapon cannot be mounted to this hardpoint. 
+    * The following are the defined types of weapon.
+      * `DMG_BAL` - Ballistic Damage.
+      * `DMG_ENE` - Energy Damage.
+      * `DMG_EXP` - Explosive / Missile Damage.
+      * `DMG_MSC` - Miscellaneous; usually used for stat-buff modules like Radar, etc.
+        * The desired types are arranged like the following when being used in the function:
+            `( type | type | … )`
 
+# **Make Functional**
+The last step for creating your mech data is to get this wired into the game data system. Remember the data_idx variable from the top of the file? This is why it needed to be unique. To make your new mech available for play, you must complete the following steps:
+    * `common/data/data_system.qc`
 
+    * Locate the function:
+      * `void() initialize_data_mech ={....}`
 
+    * You will see a bunch of SWITCH: CASE blocks, each one calling a specific data_ini_<mech> function. 
+    * To get your mech on the list, simply add a new block above the DEFAULT case like so
+ 
+      * `Case <your mech id>:
+             data_ini_<your mech>_();
+              Break;`
 
+        * The break; is very important, this should always be at the end of any of your new Case statements. This allows the code to leave the function early, without having to check any other cases.
 
-Adjust Angles
-This is a vector, as defined by single quotes and 3 decimal numbers - ‘ X Y Z’.
-These values are degrees of rotation to be applied to the weapon placed in this hardpoint.
-X = pitch.
-Y = yaw.
-Z = roll.
-        These values are optional and mostly for cosmetic purposes. A value of ‘0 0 0’ is completely acceptable for making no adjustment.
+And that’s it for adding new Mech Data.
 
-Hardpoint Size
-This value defines the maximum allowed Size of equipment to place in the hardpoint.
-Every weapon has a Size value for balancing purposes. If a weapon is larger than the Size of the hardpoint, then the weapon cannot be mounted to this hardpoint.
+Now post it online, and celebrate!
 
-
-Hardpoint Type
-        This value defines the types of weapons that can be mounted to the hardpoint.
-        Every weapon has a Type value for balancing and game purposes.If a weapon’s type is not included in the hardpoint’s allowable types, then the weapon cannot be mounted to this hardpoint. The following are the defined types of weapon.
-DMG_BAL - Ballistic Damage.
-DMG_ENE - Energy Damage.
-DMG_EXP - Explosive / Missile Damage.
-DMG_MSC - Miscellaneous; usually used for stat-buff modules like Radar, etc.
-
-        The desired types are arranged like the following when being used in the function:
-            ( <type> | <type> | … )
-
-Make Functional
-    The last step for creating your mech data is to get this wired into the game data system. Remember the data_idx variable from the top of the file? This is why it needed to be unique. To make your new mech available for play, you must complete the following steps:
-    common/data/data_system.qc
-
-    Locate the function:
-        void() initialize_data_mech ={....}
-
-    You will see a bunch of SWITCH: CASE blocks, each one calling a specific data_ini_<mech> function. 
-    To get your mech on the list, simply add a new block above the DEFAULT case like so
-    
-
-    Case <your mech id>:
-        data_ini_<your mech>_();
-        Break;
-    
-    The break; is very important, this should always be at the end of any of your new Case statements. This allows the code to leave the function early, without having to check any other cases.
-
-    And that’s it for adding new Mech Data.
-
-    Now post it online, and celebrate!
-
-    [INFO] for adding or modifying mech HUD data, please see the appropriate article.
-    [INFO] for adding this mech data as an enemy AI, please see the appropriate article.
+**[INFO]** _for adding or modifying mech HUD data, please see the appropriate article._
+**[INFO]** _for adding this mech data as an enemy AI, please see the appropriate article._
