@@ -14,3 +14,11 @@ Contained within will be documentation about developing and modifying _battleMET
 + _Add New Vehicle_ (todo)
 + [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Items)
 + _Edit In-Mission Menus_ (todo)
+
+# Reference
++ _Mech Data Schema_ (todo)
++ _Item Data Schema_ (todo)
++ _Save Game File_ (todo)
++ _Mission File_ (todo)
++ _Briefing File_ (todo)
++ _Animatic File_ (todo)
