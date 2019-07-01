@@ -16,9 +16,10 @@ Contained within will be documentation about developing and modifying _battleMET
 + _Edit In-Mission Menus_ (todo)
 
 # Reference
-+ _Mech Data Schema_ (todo)
-+ _Item Data Schema_ (todo)
-+ _Save Game File_ (todo)
-+ _Mission File_ (todo)
-+ _Briefing File_ (todo)
++ Data Schemas
+  + [Mech Data](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Mech)
+  + _Item Data Schema_ (todo)
+  + _Save Game File_ (todo)
+  + _Mission File_ (todo)
+  + _Briefing File_ (todo)
 + _Animatic File_ (todo)
