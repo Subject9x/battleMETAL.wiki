@@ -6,6 +6,9 @@ Vehicles are not playable in _vanilla battleMETAL_ but can be with some quick mo
 
 [Foslager Medium Tank](https://github.com/Subject9x/battleMETAL/blob/master/common/data/vehicles/data_foslager.qc)
 
+**Add Vehicle to Map?**
+see [this article](https://github.com/Subject9x/battleMETAL/wiki/How-To-Spawn-New-AI).
+
 # **Vehicle Data Setup**
 
 Data for Vehicles are kept in the following folder: `(code root)/common/data/vehicles/`
