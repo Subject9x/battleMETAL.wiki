@@ -217,4 +217,4 @@ The last step for creating your vehicle data is to get this wired into the game 
 
 
 And that’s it for adding new Vehicle Data.
-Now post it online, and celebrate!
+Now let's get this bad boy into a map, see [this](https://github.com/Subject9x/battleMETAL/wiki/How-To-Spawn-New-AI) article.
