@@ -4,7 +4,9 @@ This article covers how to add or modify items in battleMETAL. ‘Items’ are a
 
 **Examples**
 Non-projectile weapons - [Light Laser](https://github.com/Subject9x/battleMETAL/blob/master/common/data/item/weapon/data_light_laser.qc)
+
 Projectile weapons - [Ion Coil](https://github.com/Subject9x/battleMETAL/blob/master/common/data/item/weapon/data_ion.qc)
+
 Upgrade modules - [Recharge Capacitor](https://github.com/Subject9x/battleMETAL/blob/master/common/data/item/equip/data_equip_recharge_capacitor.qc)
 
 # **Item Data Setup**
