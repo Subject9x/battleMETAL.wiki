@@ -1,5 +1,9 @@
 This article covers how to add a new playable mech to the game. This article also explains how to modify existing mechs, because the pipeline for both is fairly identical. The process for adding / modifying mech data is a mix of game code and 3D assets, depending on what a person would like to accomplish. 
 
+**Example**
+
+[Balaket Light Mech](https://github.com/Subject9x/battleMETAL/blob/master/common/data/mechs/data_balaket.qc)
+
 # **Mech Data Setup**
 
 Data for mechs are kept in the following folder: `(code root)/common/data/mechs/`
