@@ -87,8 +87,8 @@ Example: `data_balaket.qc`
     * ACCURACY_MARKSMAN
     * ACCURACY_LOWTECH
     * ACCURACY_PRIMITVE
-    * The exact value of each can be found in common/data/data_values_game.qc
-    * type the value exactly as it appears above, this is a `float` var, not a `string`.
+    * The exact value of each can be found [here](https://github.com/Subject9x/battleMETAL/blob/master/common/data/data_values_game.qc#L311)
+    * type the value exactly as it appears above, this is a `vector` var, not a `string`.
 
 * `self.m_fspeed`
   * unit's **max** _forward_ speed.
