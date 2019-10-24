@@ -9,11 +9,10 @@ Contained within will be documentation about developing and modifying _battleMET
 
 # How To's
 + [Compile Game Code](https://github.com/Subject9x/battleMETAL/wiki/Compiling-the-Source-Code)
-+ _Modifying Unit Stats_ (todo)
 + [Add New Mech](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Mechs)
 + [Add New Vehicle](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Vehicles)
 + [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Items)
-+ _Link AI to Vehicle_ (todo)
++ [Link AI to Vehicle](https://github.com/Subject9x/battleMETAL/wiki/How-To-Spawn-New-AI)
 + _Edit In-Mission Menus_ (todo)
 
 # Reference
