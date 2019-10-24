@@ -18,18 +18,18 @@ Your _new_ vehicle will need a similar function to this **and** _ideally you put
 
 **[INFO]** _a vehicle can have a turret that doesn't rotate, simply ignore the FL_TURRET code at this step._
 
-**if**( **!**[_ai_can_spawn_](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_api.qc#L14)**()** )
+## **if**( **!**[_ai_can_spawn_](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_api.qc#L14)**()** )
 
 this **must** be in every unit spawn function, exactly as you see it! You can see what this function does by following the link. It runs some game logic validation to check if the unit is allowed to _actually_ spawn into the map or not.
 
 next, we call
-_[ai_promote](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_stats.qc#L349)_**();**
+## _[ai_promote](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_stats.qc#L349)_**();**
 
 this will adjust the AI's starting stats, checking to see if its **ai_rank** is adjusted by _spawnflags_.
 
 now things get a big complicated. This section of code determines the starting _accuracy_ and Weapons that the unit will spawn with based on the game's **skill** setting.
 
-**switch(** **self.**_ai_rank_ **){**
+## **switch(** **self.**_ai_rank_ **){**
 
 **[INFO]** _'skill' is a console variable that you can set in the console with a value 0 - 3_
 
@@ -45,7 +45,7 @@ just like the mech data, here we can set the unit's _starting accuracy_ before t
     * The exact value of each can be found [here](https://github.com/Subject9x/battleMETAL/blob/master/common/data/data_values_game.qc#L311)
     * type the value exactly as it appears above, this is a `vector` var, not a `string`.
 
-_ai_ini_weapons_**(** **)**
+## _ai_ini_weapons_**(** **)**
 
 Now we assign the weapons we'd like to give the unit when it spawns. This function takes 9 float values, each maps to a _hardpoint_ on the unit. If the hardpoint is missing, then this value is ignored, but you should make sure that any empty value uses the _UID_ITEM_EMPTY_ global just for safety.
 
@@ -53,9 +53,9 @@ For each game difficulty rating, we can adjust the loadout of the unit. I chose 
 
 Now, we come to the last piece - calling the AI setup function and invoking the desired AI Behavior Template.
 
-**if(** _ai_unit_setup_**(** _ai_tank_skirmish_ **) ){**
+## **if(** _ai_unit_setup_**(** _ai_tank_skirmish_ **) ){**
 
-_[ai_unit_setup()](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_api.qc#L490)_
+## _[ai_unit_setup()](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_api.qc#L490)_
 
 this checks for **.spawnflags** on trigger calls, and for spawning multiple copies of a unit. You simply pass the the name of the Behavior Template function you want the AI to have.
 
