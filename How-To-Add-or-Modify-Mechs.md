@@ -147,25 +147,10 @@ All Mech parts are created using the following function call, you can see this i
       * Positive Z is Forwards and Negative Z is Backwards.
     * The game will automatically rotate the component around the center of the unit it is attached to, so you don’t need to worry about fine-tuning angles. The game also does not put any collision on these models, so they can overlap to any degree desired without causing issues either.
 
-  * **Parent Piece**
-    * This is the parent part you want to attach the part to. In this context, self is the main unit, anything attaching to the center torso, you pass in self. The code still requires defining a center torso piece for cosmetic purposes, but functionally there’s no difference on a mech between the center torso and the unit itself.
-   * When creating arm pieces, you would instead use `.torsoLeft` or `.torsoRight`. 
-
 **[INFO]** _If you are thinking of making a mech with no side torsos, then you should treat the side torso pieces as arms and do not mount arms themselves._
 * `data_ini_unitPiece_( M_TOR_LEFT, “the/mechs/arm_model”, …)`
 
 **[INFO]** _if you want any mech component to not have a model, simply pass in `“q3mdl/testball.md3”` as your model and set the offsets to ‘hide’ the ball model inside another mesh._
-
-  * **Target Piece**
-    * Finally, the last parameter. This is the target variable that this piece will occupy on the unit. Similar to the parent_piece parameter, in this case, you are telling the game which part slot on the unit this piece will occupy. The following are the allowable values and their mappings:
-      * `.torsoCenter`
-      * `.torsoLeft`
-      * `.torsoRight`
-      * `.armLeft`
-      * `.armRight`
-      * `.legs`
-
-**[WARN]** _you must have the preceding ‘.’ before the name of the slot always._
 
 # **Mech Parts - The Camera**
 **[WARN]** _all units **must have 1** and only 1 camera piece._
