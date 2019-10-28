@@ -9,7 +9,6 @@ Mission Files are used on the client-side module of _battleMETAL_. These are sho
 * all values are strings, no floats or vectors.
 
 The first data block is the mission briefing data and is all cosmetic. 
-{
   * _'img'_ : path to the satellite image of the map.
   * _'anim'_ : path to anim file that is playable in _ui_briefing.qc_.
   * _'name'_  : name of the mission for display, keep it short, not much space in this textfield.
@@ -18,7 +17,8 @@ The first data block is the mission briefing data and is all cosmetic.
   * _sector'_ : simply storytelling point.
   * _'location'_ : simply storytelling point.
   * _'time'_ : simply storytelling point.
-  * _'brief'_ : ''
-  * _'intel'_ : ''
-  * _'objtotal'_ : '2'
-}
+  * _'brief'_ : a fairly detailed chunk of text outlining the upcoming mission and possible background info.
+    * line breaks are created with '|' characters separated by spaces; a | line break | | yes.
+  * _'intel'_ : This really should give the player some direct tips on how to succeed on the mission, but probably be a tad coy or suggestive.
+  * _'objtotal'_ : this is the total number of objectives in the mission, and maps to the map_objective entities in the map.
+
