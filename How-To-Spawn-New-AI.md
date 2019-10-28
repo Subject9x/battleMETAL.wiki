@@ -8,7 +8,7 @@ Units spawn into the map using _Quake_ style function calls - the _QUAKED_ defin
 
 Unit Data: [data_foslager.qc](https://github.com/Subject9x/battleMETAL/blob/master/common/data/vehicles/data_foslager.qc)
 
-_QUAKED_ map function: [unit_foslager_h](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_units.qc#L177)
+_QUAKED_ map function: [unit_foslager_h](https://github.com/Subject9x/battleMETAL/blob/master/main/map/map_unit_foslager.qc#L13)
 
 this second function tells the game code how to customize the entity that's being spawned. We see that the unit's **self**._data_idx_ is set to the _Foslager's_ UID. Also the **.faction** and **.flags** are set here as well.
 
