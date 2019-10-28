@@ -51,14 +51,9 @@ Now we assign the weapons we'd like to give the unit when it spawns. This functi
 
 For each game difficulty rating, we can adjust the loadout of the unit. I chose to add better and more powerful weapons to a unit as the game got harder.
 
-Now, we come to the last piece - calling the AI setup function and invoking the desired AI Behavior Template.
+Now, we come to the last piece - calling the initialization.
 
-## **if(** _ai_unit_setup_**(** _ai_tank_skirmish_ **) ){**
-
-## _[ai_unit_setup()](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/ai_api.qc#L490)_
-
-this checks for **.spawnflags** on trigger calls, and for spawning multiple copies of a unit. You simply pass the the name of the Behavior Template function you want the AI to have.
-
+we use **self.think** and set it to the appropraite ai template.
   * [ai_mech_skirmish](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/behaviors/mech_skirmish/ai_mech_skirmish.qc)
   * [ai_mech_sniper](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/behaviors/mech_sniper/ai_mech_sniper.qc)
   * [ai_tank_skirmish](https://github.com/Subject9x/battleMETAL/blob/master/main/ai/behaviors/tank_skirmish/ai_tank_skirmish.qc)
