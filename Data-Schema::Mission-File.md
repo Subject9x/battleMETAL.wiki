@@ -20,5 +20,14 @@ The first data block is the mission briefing data and is all cosmetic.
   * _'brief'_ : a fairly detailed chunk of text outlining the upcoming mission and possible background info.
     * line breaks are created with '|' characters separated by spaces; a | line break | | yes.
   * _'intel'_ : This really should give the player some direct tips on how to succeed on the mission, but probably be a tad coy or suggestive.
-  * _'objtotal'_ : this is the total number of objectives in the mission, and maps to the map_objective entities in the map.
+  * _'objtotal'_ : this is the total number of objectives in the mission, and binds to the map_objective entities in the map.
 
+The next data blocks are objective data. Each block must bind to an map_objective entity in the map file. 
+  * _'objid'_ : 'number', this should match _.data_idx_ of a _map_objective_ entity in the map file.
+  * _'objdesc'_ : 'value', a chunk of text, that can be line-wrapped.
+    * ' ' is for value separation.
+    * use " for quotes if you must.
+  * _'objtype'_ : determines the type of objective for rendering, ordering, and sound playback purposes.
+    * 'primary
+    * 'secondary'
+    * 'tertiary'
