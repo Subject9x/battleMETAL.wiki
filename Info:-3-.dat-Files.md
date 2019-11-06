@@ -4,8 +4,8 @@ Quake C game code is split into 3 core files, all housed within /iD1/.
 ## Progs.dat
 The big one. This contains all compiled _server_ code. Mapping this to the project structure results in the following being put into _progs.dat_
 + [code root] - basically all files directly in /iD1/qc/
-+ [/qc/q1] - legacy q1 code that will be removed as best as possible.
-+ [/qc/mech] - another big one, **90% of _battleMETAL server code_ is here!**
++ [/qc/q1src] - legacy q1 code that will be removed as best as possible.
++ [/qc/main] - another big one, **90% of _battleMETAL server code_ is here!**
 + [/qc/dp] - contains all core _darkplaces_ quake C extension code files, leave this as-is.
 + [/qc/common] - shared by all 3 .dat modules, contains game data constants and such.
 + [/qc/data_dir_backup] - contains a backup of cache scripts, menu scripts, map file scripts
