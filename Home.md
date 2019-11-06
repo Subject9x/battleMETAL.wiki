@@ -25,4 +25,4 @@ Contained within will be documentation about developing and modifying _battleMET
   + [HUD File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::HUD-File)
   + [Animatic File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Anim-File)
   + [Precache File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Precache-File)
-  + [Cvar List File] (TODO)
+  + [Cvar List File] (https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Cvar-List-File)
