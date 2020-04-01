@@ -19,6 +19,7 @@ This means a hardpoint can accept Ballist-Size 1 weapons, and Energy-Size 2 and 
 
 * Value
 Values are powers of 2 bit flags, starting at BAL1 = 1. You don't really need to know the specific values because these are included in _progs_ and _csprogs_ in /common/data/data_values_game.qc
+
 _Ballistic_
   * BAL1 = 1
   * BAL2 = 2
