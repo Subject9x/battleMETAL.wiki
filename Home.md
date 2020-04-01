@@ -13,6 +13,7 @@ Contained within will be documentation about developing and modifying _battleMET
 + [Add New Vehicle](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Vehicles)
 + [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Items)
 + [Link AI to Vehicle](https://github.com/Subject9x/battleMETAL/wiki/How-To-Spawn-New-AI)
++ [Customize Hud Vars](https://github.com/Subject9x/battleMETAL/wiki/How-To-customize-Mech-HUD-Variables)
 + _Edit In-Mission Menus_ (todo)
 + _Mapmaking_ (todo)
 
