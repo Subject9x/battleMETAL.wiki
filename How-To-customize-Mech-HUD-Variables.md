@@ -4,24 +4,51 @@ One part of building the player's HUD for _battleMETAL_ involves customizing con
 
   **'#ifndef CSQC'** = don't compile for the client code in _csprogs.dat_
 
-#ifndef CSQC
+  _make sure_ when using pragmas to always _close any if with a following_ **#endif**!
 
-  self.weaponmodel = "q3mdl/mechs/balaket/balaket_view.md3";
+**#ifndef CSQC**
+
+  * self.weaponmodel = "q3mdl/mechs/balaket/balaket_view.md3";
+    * overrides _Quake's_ stock gun model, this is the cockpit struts mesh.
+
+  * self.hud_model = "q3mdl/mechs/balaket/balaket_hud.obj";
+    *  new for _battleMETAL_ this is the mesh for the HUD panel display.
+
+**#endif**
+
+**#ifdef CSQC**
+
+Player pitch limits are set here, with max of 90 degrees for either limit.
+
+  * self.pitchMax = 30; //pitch down limit
+
+  * self.pitchMin = -35;//pitch up limit
 
 
+These are stock _Quake_ view variables. Below each is their corresponding _console_ var which you can use -tab- to autocomplete and see how they're used. I'm not entirely sure how these variables work for values, I mostly eye-balled the values to get my preferred setups.
 
-  self.hud_model = "q3mdl/mechs/balaket/balaket_hud.obj";
+  * self.hud_rollangle = 4;
+    * cl_angle
 
-#endif
+  * self.hud_bob = 0.03;
+    * cl_bob
 
-#ifdef CSQC
-  self.pitchMax = 30; //pitch down limit
-  self.pitchMin = -35;//pitch up limit
-  self.hud_rollangle = 4;
-  self.hud_bob = 0.03;
-  self.hud_bob_cycle = 0.5;
-  self.hud_bob_up = 0.15;
-  self.hud_bob_model = 1;
-  self.hud_bob_side = 0.09;
-  self.hud_bob_speed = 6;
-  self.hud_bob_model_up = 0.1;
+  * self.hud_bob_cycle = 0.5;
+    * cl_bobcycle
+
+  * self.hud_bob_up = 0.15;
+    * cl_bobup
+
+  * self.hud_bob_model = 1;
+    * cl_bobmodel
+
+  * self.hud_bob_side = 0.09;
+    * cl_bobmodel_side
+
+  * self.hud_bob_speed = 6;
+    * cl_bobmodel_speed
+
+  * self.hud_bob_model_up = 0.1;
+    * cl_bobmodel_up
+
+**#endif**
