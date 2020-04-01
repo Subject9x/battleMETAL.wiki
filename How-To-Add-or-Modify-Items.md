@@ -91,9 +91,6 @@ First we’ll take a look at the main ini function where most of the Item data i
     * EFF_ARC = item has an arcing projectile, used by AI
     * EFF_ENE = item draws energy (client-side flag, really)
     * EFF_ENG = damage only affects energy
-    * EFF_PRC = damage ignores a % of target’s shield.
-    * EFF_RAM = damage is doubled
-    * EFF_STX = damage only affects shields
 
   * The desired types are arranged like the following when being used in the function:
             ( _type_ | _type_ | _…_ )
@@ -117,8 +114,9 @@ First we’ll take a look at the main ini function where most of the Item data i
 * ._model_ = "q3mdl/weapons/w_emp.md3";
   * The model object that will be rendered when the item is created.
 
-* ._hardpointSize_ = 3;
+* ._hardpointSize_ = <bitflag>;
   * The size of the item when attempting to mount in a hardpoint. Primarily player-focused value.
+  * REFERENCE: [SizeType Bitflag](https://github.com/Subject9x/battleMETAL/wiki/Data-Enums::-Item-SizeType)
 
 * ._techLevel_ = 2;
   * A sort of meta-data element, currently not implemented. Originally this was part of the multiplayer code designed to limit equipment access.    
@@ -225,7 +223,7 @@ To have the item spawn a projectile, the following steps need to be taken:
 ## _Wait, item doesn’t need a projectile!_
 That’s cool too; this is what’s called a ‘hitscan’ shot then, where the shot instantly hits whatever is at the FIRE_ENDPOINT of the shot. To set this up, we just call t_damage directly -
   
-  _t_damage_ ( **entity** trg, **entity** inflictor, **entity** attacker, **float** _dmg_amt_, **float** dmg_type, **vector** dmg_point, **vector** force );
+  _t_damage_ ( **entity** trg, **entity** inflictor, **entity** attacker, **float** _dmg_amt_, **vector** dmg_point, **vector** force );
 
 * Trg
   * The target entity being struck by the damage. In fire functions, this usually is trace_ent which gets set by _ctrl_weapon_fireOffset()_
@@ -238,10 +236,6 @@ That’s cool too; this is what’s called a ‘hitscan’ shot then, where the 
 
 * Dmg_amt
   * The amount of damage being dealt to the Trg entity.
-
-* Dmg_type
-
-  * The type of damage - DMG_BAL | EFF_STX etc.
 
 * Dmg_point
   * This is the 3d game-coordinate of where the impact on the Unit’s bounding box occurred. The damage function uses this point to find the closest subcomponent when determining which piece gets damaged.
