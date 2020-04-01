@@ -26,3 +26,8 @@ Contained within will be documentation about developing and modifying _battleMET
   + [Animatic File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Anim-File)
   + [Precache File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Precache-File)
   + [Cvar List File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Cvar-List-File)
++ Game Constants and ID's
+  + [Mech ID](https://github.com/Subject9x/battleMETAL/blob/master/common/data/mechs/uid_mechs.qc)
+  + [Items ID](https://github.com/Subject9x/battleMETAL/blob/master/common/data/item/uid_items.qc)
+  + [Tanks ID](https://github.com/Subject9x/battleMETAL/blob/master/common/data/vehicles/uid_vehicles.qc)
+  + [Buildings ID](https://github.com/Subject9x/battleMETAL/blob/master/common/data/buildings/uid_buildings.qc)
