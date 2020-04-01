@@ -19,6 +19,7 @@ Contained within will be documentation about developing and modifying _battleMET
 + Data Schemas
   + [Mech Data](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Mech)
   + [Mech Loadout File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Mech-Loadout-File)
+  + [Item SizeType Bitflag](https://github.com/Subject9x/battleMETAL/wiki/Data-Enums::-Item-SizeType)
   + [Save File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Save-File)
   + [Mission File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Mission-File)
   + [HUD File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::HUD-File)
