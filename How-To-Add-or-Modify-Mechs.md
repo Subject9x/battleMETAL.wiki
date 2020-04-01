@@ -74,6 +74,12 @@ Example: `data_balaket.qc`
 * `self.shieldRate`
   * the amount of _Shield_ the unit can charge every _frame_
 
+* `self.startupDelay`
+  * time in seconds it takes for mech to fully powerup on player-spawn.
+
+* `self.evasionDrain`
+  * amount of .energy spent for mech to move at _Evasion_ speed.
+
 * `self.radar_range`
   * range in _game-units_ of the unit's radar.
 
@@ -90,17 +96,24 @@ Example: `data_balaket.qc`
     * The exact value of each can be found [here](https://github.com/Subject9x/battleMETAL/blob/master/common/data/data_values_game.qc#L311)
     * type the value exactly as it appears above, this is a `vector` var, not a `string`.
 
-* `self.m_fspeed`
+* `self.data_speed_forward`
   * unit's **max** _forward_ speed.
 
-* `self.m_sspeed`
+* `self.data_speed_strafe`
   * unit's **max** _strafe_ speed, factors in whenever moving left-or-right.
 
-* `self.m_bspeed`
+* `self.data_speed_backward`
   * unit's **max** _reverse_ speed.
 
-* `self.m_maccel`
+* `self.data_speed_accel`
   * unit's _speed key_ accleration. _Quake_ has a 'run' mechanic when pressing (usually) shift, this is the value that determines the multiplier to the unit's speed while 'running.
+
+* `self.ramUpMax`
+  * time in seconds it takes to charge up the mech's ram-shock move.
+  * total ram duration is ramUpMax / 2.
+
+* `self.ramCooldown`
+  * time in seconds it takes for mech to recharge its ram-shock move.
 
 * `self.yaw_speed`
   * **AI Only** 
@@ -112,6 +125,9 @@ Example: `data_balaket.qc`
 
 # **Mech Parts - Explained**
 This section details how to create mech parts, some of which your new mech require in order to work in the game.
+
+* ifded _CSQCQ_
+  * this _must_ be before the part ini function calls for _any_ mech data!
 
 ## _3 Primary pieces_
 The new mech requires the following 3 pieces to be created, no exceptions
@@ -187,9 +203,9 @@ Each hardpoint is defined using the following function call:
       * Z = roll.
         * These values are optional and mostly for cosmetic purposes. A value of ‘0 0 0’ is completely acceptable for making no adjustment.
 
-  * **Hardpoint Size**
-    * This value defines the maximum allowed Size of equipment to place in the hardpoint.
-    * Every weapon has a Size value for balancing purposes. If a weapon is larger than the Size of the hardpoint, then the weapon cannot be mounted to this hardpoint.
+  * **Hardpoint SizeType**
+    * This values defines the acceptable Size-and-Type of Weapons allowed in Hardpoint
+    * Every weapon has a SizeType bitflag value. see [here](https://github.com/Subject9x/battleMETAL/wiki/Data-Enums::-Item-SizeType)
 
   * **Hardpoint Type**
     * This value defines the types of weapons that can be mounted to the hardpoint.
