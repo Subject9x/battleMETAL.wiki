@@ -31,3 +31,5 @@ The next data blocks are objective data. Each block must bind to an map_objectiv
     * 'primary
     * 'secondary'
     * 'tertiary'
+  * _'items'_ : comma-separated values, these are the item UID's unlocked when the objective is complete. -SinglePlayer.
+  * _'mechs'_ : comma-separated values, these are the mech UID's unlocked when objective is complete. -Singleplayer.
