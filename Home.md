@@ -2,6 +2,7 @@
 Contained within will be documentation about developing and modifying _battleMETAL_ as best I can describe.
 
 # Helpful Info
++ [Engine info and Resources](https://github.com/Subject9x/battleMETAL/wiki/Info:-Quake-C-and-engine-resource-links)
 + [Code Modules](https://github.com/Subject9x/battleMETAL/wiki/Info:-3-.dat-Files)
 + [Code Layout](https://github.com/Subject9x/battleMETAL/wiki/Info:-Code-Layout)
 + _Player Spawn Flow_ (todo)
