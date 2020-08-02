@@ -13,9 +13,9 @@ _these are the most popular forks of the Quake 1 engine_
 
 (Most modding of Quake engines is for Quake 1 and using these forks)
 
-**FTE Quake **- [FTE](http://fte.triptohell.info/)
+**FTE Quake** - [FTE](http://fte.triptohell.info/)
 
-**Quakespasm **- [Quakespasm](http://quakespasm.sourceforge.net/)
+**Quakespasm** - [Quakespasm](http://quakespasm.sourceforge.net/)
 
 **Darkplaces** - [Darkplaces](http://icculus.org/twilight/darkplaces/)
 
