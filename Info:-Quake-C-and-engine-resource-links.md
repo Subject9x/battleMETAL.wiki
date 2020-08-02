@@ -9,7 +9,9 @@ The following are a list of helpful links and current engines for modding Quake 
 **http://www.insideqc.com/qctut/**
 + this gives you a great look at what is quick to do with the engine.
 
-_the most popular are forks of Quake 1_
+_these are the most popular forks of the Quake 1 engine_
+
+(Most modding of Quake engines is for Quake 1 and using these forks)
 
 **FTE Quake **- [FTE](http://fte.triptohell.info/)
 
