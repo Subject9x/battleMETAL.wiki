@@ -2,7 +2,7 @@ Mission Files are used on the client-side module of _battleMETAL_. These are sho
 
 **note:** to load a mission file into a specific map, make sure the map's _worldspawn_ entity has the _.missionFile_ key set to the name of the file. 
 
-[Training Map - Example File](https://github.com/Subject9x/battleMETAL/blob/master/data_dir_backup/map_scripts/training/training.msn)
+[Training Map - Example File](https://github.com/Subject9x/battleMETAL/blob/master/data_dir_backup/maps/training/training.msn)
 
 * you can use comments in the text file, but only '//' per line.
 * string values are contained in single quotes; 'foo'.
