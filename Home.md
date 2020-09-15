@@ -23,6 +23,7 @@ Contained within will be documentation about developing and modifying _battleMET
   + [Mech Data](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Mech)
   + [Mech Loadout File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Mech-Loadout-File)
   + [Save File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Save-File)
+  + [Campaign File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Campaign-File)
   + [Mission File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Mission-File)
   + [HUD File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::HUD-File)
   + [Animatic File](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Anim-File)
