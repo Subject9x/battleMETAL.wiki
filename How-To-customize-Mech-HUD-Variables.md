@@ -20,6 +20,7 @@ Player pitch limits are set here, with max of 90 degrees for either limit.
 
   * self.pitchMin = -35;//pitch up limit
 
+**note:** View Bob values are disabled for now after Beta 2 v1.0.0 release, I changed how HUD models are setup (completely clientside). to get these values working again will take some coding effort in CSQC.
 
 These are stock _Quake_ view variables. Below each is their corresponding _console_ var which you can use -tab- to autocomplete and see how they're used. I'm not entirely sure how these variables work for values, I mostly eye-balled the values to get my preferred setups.
 
