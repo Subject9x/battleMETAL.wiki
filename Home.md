@@ -17,6 +17,7 @@ Contained within will be documentation about developing and modifying _battleMET
 + [Customize Hud Vars](https://github.com/Subject9x/battleMETAL/wiki/How-To-customize-Mech-HUD-Variables)
 + _Edit In-Mission Menus_ (todo)
 + _Mapmaking_ (todo)
++ [Mapping:Getting Started](https://github.com/Subject9x/battleMETAL/wiki/Map-Making:-Setup) WIP
 
 # Reference
 + Data Schemas
