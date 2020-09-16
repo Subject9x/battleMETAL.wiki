@@ -72,9 +72,10 @@ _data_ini_arm_right__( **string** , **float**, **vector** );
 _data_ini_legs__( **string** , **float**, **vector** );
 
 ***
-
+### Server Hardpoint Data
+Just registers the mech piece on the server.
 _data_ini_unitHardpoint_1_( **enum**, **vector**, **vector**, **float**, **bit flags** );
-+ **enum** : which part to attach this hadpoint to -
++ **enum** : which part to attach this hardpoint to -
   + M_TOR_CENTER
   + M_TOR_LEFT
   + M_TOR_RIGHT
@@ -85,6 +86,25 @@ _data_ini_unitHardpoint_1_( **enum**, **vector**, **vector**, **float**, **bit f
 + **float** : Weapon _Size_ restriction.
 + **bit flags** : See Game Data - Damage and Effect Types.
 _max of 9 weapon hardpoints allowed._
+
+***
+### Client-side Hardpoint Data
+It roughly matches how parts are made on the Server, but there's an important difference when adding `FL_CLIENT` _arm_ hardpoint.
+
+_data_ini_unitHardpoint_1_( **enum**, **vector**, **vector**, **float**, **bit flags** );
++ **enum** : which part to attach this hardpoint to -
+  + M_TOR_CENTER
+  + M_TOR_LEFT
+  + M_TOR_RIGHT
+  + M_ARM_LEFT
+  + M_ARM_RIGHT
++ **vector** : 3D offset-from-unit-origin.
++ **vector** : Pitch / Yaw / Roll angle adjustment for weapon in hardpoint.
++ **float** : Weapon _Size_ restriction.
++ **bit flags** : See Game Data - Damage and Effect Types.
+_max of 9 weapon hardpoints allowed._
+
+**note**: Client arms can aim up and down, so we bolt the weapons directly to the parent. see `client/network/receive_sendent_player.predraw_player_weapon()`
 
 ***
 
