@@ -6,17 +6,13 @@ One part of building the player's HUD for _battleMETAL_ involves customizing con
 
   _make sure_ when using pragmas to always _close any if with a following_ **#endif**!
 
-**#ifndef CSQC**
+**#ifdef CSQC**
 
   * self.weaponmodel = "q3mdl/mechs/balaket/balaket_view.md3";
     * overrides _Quake's_ stock gun model, this is the cockpit struts mesh.
 
   * self.hud_model = "q3mdl/mechs/balaket/balaket_hud.obj";
     *  new for _battleMETAL_ this is the mesh for the HUD panel display.
-
-**#endif**
-
-**#ifdef CSQC**
 
 Player pitch limits are set here, with max of 90 degrees for either limit.
 
