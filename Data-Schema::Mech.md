@@ -53,9 +53,7 @@ The following is the description for the main Unit variables that must be filled
 ._turret_yaw_speed_ = **float** : [AI Only] How quickly can the Unit's Turret rotate around the Turret's Y-axis.
 
 ***
-
-_data_ini_camera__( **vector** ); : Give the 3D offset-from-unit-origin for the Camera object. 
-
+### Mech Piece Data
 _data_ini_torso_center__( **string** , **float**, **vector** );
 + **string** : path to model.
 + **float** : health amount for this part.
@@ -70,6 +68,18 @@ _data_ini_arm_left__( **string** , **float**, **vector** );
 _data_ini_arm_right__( **string** , **float**, **vector** );
   
 _data_ini_legs__( **string** , **float**, **vector** );
+
+_Camera entity_ : Give the 3D offset-from-unit-origin for the Camera object. 
+
+**ifdef CSQC**
+
+  _data_ini_camera_( **vector** , self.torsoCenter); _Client offsets are different from Server offsets_ 
+
+**else**
+
+  _data_ini_camera_(  **vector** , self.torsoCenter); _AI uses the Server offset for Line of Sight calculations_
+
+**endif**
 
 ***
 ### Server Hardpoint Data
@@ -108,6 +118,8 @@ _max of 9 weapon hardpoints allowed._
 
 ***
 
+### HUD data
+**note:** View Bob values are disabled as of `Beta 2 v1.0.0`
 ._pitchMax_ = **float** : max upward pitch angle for player view.
 
 ._pitchMin_ = **float ** : downward pitch limit, use a negative (-) number.
@@ -130,9 +142,29 @@ _max of 9 weapon hardpoints allowed._
 
 ***
 
+### UI Data
+Used by the CSQC-Menu system for displaying data.
+
 ._abbrev_ = **string**
 ._description_ = **string** : displays fluff text of the unit in the UI menus. use '| |' for line breaks, and the menu will wrap text as well.
-
 ._icon_ = **string** : path to unit image for UI menus.
+
+This next set of data is for the Arming Menu. This gives the offsets for every hardpoint in the hardpoint graph. These values are derived by X/1244 and Y/960 (which is the same way that the responsive UI works in `gui_api.qc`)
+
+  local entity hardpnt;
+  hardpnt = self.w_slot;
+  hardpnt.uiOffset = '-85 25'; //#1
+  
+  hardpnt = hardpnt.w_slot;
+  hardpnt.uiOffset = '85 25'; //#2
+  
+  hardpnt = hardpnt.w_slot;
+  hardpnt.uiOffset = '12 -50';//#3
+  
+  hardpnt = hardpnt.w_slot;
+  hardpnt.uiOffset = '-50 -18.0';//#4
+  
+  hardpnt = hardpnt.w_slot;
+  hardpnt.uiOffset = '50 -18.0'; //#5
 
 **};**
