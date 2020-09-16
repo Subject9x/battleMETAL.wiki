@@ -1,5 +1,3 @@
-# Making Maps for _BattleMETAL_
-
 ## What you will need to start
 1. [_Trenchbroom_](https://github.com/TrenchBroom/TrenchBroom/releases) Mapmaker.
 2. Get a copy of the `Q3map2.exe` BSP compiler tools. _todo_: post a link to them here for ease.
