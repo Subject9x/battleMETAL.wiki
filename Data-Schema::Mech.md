@@ -4,7 +4,7 @@ The following is the description for the main Unit variables that must be filled
 
 ._data_idx_ = **float** : unique unit id
 
-._vec_size_ = **float** : 1, 2, or 3
+._vec_size_ = **float** : 1, 2, or 3 - this is an abstract value, used by various parts of the code as a super rough approximation of relative size of the item in-game.
 
 ._vec_name_ = **string** : name.
  
@@ -31,12 +31,14 @@ The following is the description for the main Unit variables that must be filled
 
 ._w_firetime_ = **float** : Number of Seconds it takes to acquire a Target Lock onto the selected Target.
 
-._spreadDefault_ = **enum** : Base Accuracy rating for the Unit, select 1 of the following-
+._spreadDefault_ = **enum** : [AI Only] Base Accuracy rating for the Unit, select 1 of the following-
 + ACCURACY_PRIMITVE : really bad accuracy.
 + ACCURACY_LOWTECH : mediocre, but workable.
 + ACCURACY_SKIRMISH : the 'default'.
 + ACCURACY_MARKSMAN : a notch above the default.
 + ACCURACY_SNIPER : really good.
+
+used by the AI for inaccuracy.
 
 ***
 
@@ -48,9 +50,19 @@ The following is the description for the main Unit variables that must be filled
 
 ._data_speed_accel_ = **float** : Unit's Sprint multiplier.
 
+._ramUpMax_ = **float** : Player-only value, how many seconds it takes to charge the Ram Shocks.
+
+._ramCooldown_ = **float** : Player-only value, seconds for Ram Shocks to cool off after activation.
+
+._legMoveRate_ = **float** : the multiplier for leg-animation playback in the client,
+
+._legRunRate = **float** : same as _legMoveRate_ but for when the Unit is `Sprinting`. `client/models/mech_legs.qc`
+
 ._yaw_speed_ = **float** : [AI Only] How quickly can the Unit rotate around its Y-axis.
 
 ._turret_yaw_speed_ = **float** : [AI Only] How quickly can the Unit's Turret rotate around the Turret's Y-axis.
+
+._ai_angleLimits_ = **vector** : [AI Only] the torso-twist max angles, Right-positive(X), Left-negative(Y), Z-value unused.
 
 ***
 ### Mech Piece Data
