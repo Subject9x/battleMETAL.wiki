@@ -1,6 +1,9 @@
 # Where's all the documentation?
 Contained within will be documentation about developing and modifying _battleMETAL_ as best I can describe.
 
+## the Todo List
++ [LIST](https://github.com/Subject9x/battleMETAL/wiki/TODO-List---current)
+
 # Helpful Info
 + [Engine info and Resources](https://github.com/Subject9x/battleMETAL/wiki/Info:-Quake-C-and-engine-resource-links)
 + [Code Modules](https://github.com/Subject9x/battleMETAL/wiki/Info:-3-.dat-Files)
