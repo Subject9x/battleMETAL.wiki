@@ -5,7 +5,6 @@ _/data/ui/loadouts/X_
 ### Directory Notes
  * each Folder maps to a mech via the mech's _[UID](https://github.com/Subject9x/battleMETAL/blob/master/common/data/mechs/uid_mechs.qc)_.
  * each mech can only have **5** unique loadout slots.
- * _Loadout 0_ is the **default** loadout and _cannot_ be modified _in-game_.
  * The game _does_ run validation on loadout files to make sure they map to their parent mech code.
 
 ### Format
