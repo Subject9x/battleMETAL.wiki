@@ -12,15 +12,11 @@ Contained within will be documentation about developing and modifying _battleMET
 + _Unit Code/Data Structure_ (todo)
 
 # How To's
-+ [Compile Game Code](https://github.com/Subject9x/battleMETAL/wiki/Compiling-the-Source-Code)
-+ [Add New Mech](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Mechs)
-+ [Add New Vehicle](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Vehicles)
-+ [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Items)
-+ [Link AI to Vehicle](https://github.com/Subject9x/battleMETAL/wiki/How-To-Spawn-New-AI)
++ [Section::QuakeC](https://github.com/Subject9x/battleMETAL/wiki/Section::Quake-C-Coding)
++ [Section::Mapmaking](https://github.com/Subject9x/battleMETAL/wiki/Mapping-Section)
 + [Customize Hud Vars](https://github.com/Subject9x/battleMETAL/wiki/How-To-customize-Mech-HUD-Variables)
 + [Custom Campaigns](https://github.com/Subject9x/battleMETAL/wiki/How-To::-Add-custom-campaign)
 + _Edit In-Mission Menus_ (todo)
-+ [Section::Mapmaking](https://github.com/Subject9x/battleMETAL/wiki/Mapping-Section)
 
 # Reference
 + Data Schemas
