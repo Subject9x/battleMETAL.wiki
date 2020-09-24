@@ -18,6 +18,7 @@ Contained within will be documentation about developing and modifying _battleMET
 + [Add New Weapon](https://github.com/Subject9x/battleMETAL/wiki/How-To-Add-or-Modify-Items)
 + [Link AI to Vehicle](https://github.com/Subject9x/battleMETAL/wiki/How-To-Spawn-New-AI)
 + [Customize Hud Vars](https://github.com/Subject9x/battleMETAL/wiki/How-To-customize-Mech-HUD-Variables)
++ [Custom Campaigns](https://github.com/Subject9x/battleMETAL/wiki/How-To::-Add-custom-campaign)
 + _Edit In-Mission Menus_ (todo)
 + _Mapmaking_ (todo)
 + [Mapping:Getting Started](https://github.com/Subject9x/battleMETAL/wiki/Map-Making:-Setup) WIP
