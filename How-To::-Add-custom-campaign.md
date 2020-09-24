@@ -4,6 +4,7 @@ Getting your custom campaign to work in battleMETAL is pretty straightforward, y
 
 * 1 Campaign File filled out, you find info on the File format [here](https://github.com/Subject9x/battleMETAL/wiki/Data-Schema::Campaign-File)
 * at least 1 `.bsp` map file.
+* the Menu Sytem will only load the first **16** campaign files it finds, this is a limit defined in code!
 
 Once you have both of these items, you can verify that your custom campaign is playable from the Main Menu.
 
