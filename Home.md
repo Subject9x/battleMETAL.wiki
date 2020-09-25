@@ -12,8 +12,8 @@ Contained within will be documentation about developing and modifying _battleMET
 + _Unit Code/Data Structure_ (todo)
 
 # How To's
-+ [Section::QuakeC](https://github.com/Subject9x/battleMETAL/wiki/Section::Quake-C-Coding)
-+ [Section::Mapmaking](https://github.com/Subject9x/battleMETAL/wiki/Mapping-Section)
++ [QuakeC](https://github.com/Subject9x/battleMETAL/wiki/Section::Quake-C-Coding)
++ [Mapmaking](https://github.com/Subject9x/battleMETAL/wiki/Mapping-Section)
 + [Customize Hud Vars](https://github.com/Subject9x/battleMETAL/wiki/How-To-customize-Mech-HUD-Variables)
 + [Custom Campaigns](https://github.com/Subject9x/battleMETAL/wiki/How-To::-Add-custom-campaign)
 + _Edit In-Mission Menus_ (todo)
