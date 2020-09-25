@@ -1,6 +1,6 @@
 ## What you will need to start
 1. [_Trenchbroom_](https://github.com/TrenchBroom/TrenchBroom/releases) Mapmaker.
-2. Get a copy of the `Q3map2.exe` BSP compiler tools over here [q3map2](http://q3map2.robotrenegade.com/)
+2. Get a copy of the `Q3map2.exe` BSP compiler tools over here [q3map2](http://q3map2.robotrenegade.com/downloads/binaries/)
 3. Install `Trenchbroom`.
 4. From the [battleMETAL repo](https://github.com/Subject9x/battleMETAL) -> download the `/data_dir_backup/maps/BattleMETAL_trenchbroom` folder.
 5. Place the contents of that folder in `/<trenchbroom>/games/battleMETAL`.
