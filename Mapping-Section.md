@@ -7,7 +7,7 @@ Mapping gets its own entire sub section due to how large the info base is.
 * Objectives
 * Deploy Points
 * Animatics
-* Map lifecycle.
+* [Map lifecycle](https://github.com/Subject9x/battleMETAL/wiki/Map-Lifecycle)
 
 # Reference
 + Data Schemas
