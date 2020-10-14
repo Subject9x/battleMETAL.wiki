@@ -1,0 +1,1 @@
+## *info_player_start* was old-hat.
