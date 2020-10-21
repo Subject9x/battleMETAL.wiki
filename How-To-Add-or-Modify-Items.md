@@ -2,6 +2,8 @@ This article covers how to add or modify items in battleMETAL. ‘Items’ are a
 
 **[INFO]** This article is in-depth, laying out how exactly all the pieces of getting weapons to work in _battleMETAL_ are arranged. 
 
+**[INFO]** take notice of the ``#ifdef CSQC`` - these are compiler markers to pick what code is compile to _CSQC_ and what is compiled for the _Server_.
+
 **Examples**
 *Non-projectile weapons* - [Light Laser](https://github.com/Subject9x/battleMETAL/blob/master/common/data/item/weapon/data_light_laser.qc)
 
@@ -43,6 +45,7 @@ This next process will take you through the steps of adding a brand new item to 
 * Rename this copy to _data_(your new item).qc_
 * Open this new file.
 * Change the function names from 
+  * `te_muzzle_emp` to `te_muzzle_(your new item)`
   * `data_ini_emp_` to `data_ini_(your new item)_`
   * `data_attack_emp_` to `data_attack_(your new item)_`
   * `data_update_emp_` to `data_update_(your new item)_`
@@ -274,7 +277,13 @@ That’s cool too; this is what’s called a ‘hitscan’ shot then, where the 
         
 **[INFO]** _best example of the above code is either the data_light_laser.qc or data_light_atc.qc weapons._
 
-## _How about special effects?_
+# _How about special effects?_
+Weapon special effects are defined in the weapon's `te_muzzle_<weapon>` function.
+These muzzleflash functions are run in _CSQC_ whenever a unit fires a weapon.
+  *  short 'how?' - Whenever a unit fires, they populate a field variable `.attackFlag` with their `hardpointId` bitflag.
+  *  this value is then passed via `SendEntity` to each client. 
+  *  _CSQC_ then finds the Weapon on the client attached to this ID, and runs its `te_muzzle_<item>` function.
+
 Using other weapon files as examples, you can also have sound and particle effects triggered in this code. 
 
 Both systems use different function sets which are outside the scope of this article. There are numerous examples within the existing weapon files to understand the basics of doing special effects.
@@ -286,12 +295,12 @@ This defines the update function for the item during gameplay. The controlling c
 
 The default function, _default_weapon_think_, basically handles reloading the item. You can find this function over in the file _common/data/data_header.qc_ .
 
-Majority of items in vanilla _battleMETAL_ don’t adjust the `think()` behavior, but on the off hand that you want to change some bits, this section details how to at least setup the alternate behavior.
+Majority of items in vanilla _battleMETAL_ don’t adjust the `think()` behavior, for the off-hand that you want to change some bits, this section details how to at least setup the alternate behavior.
 
-Because this new update function is referenced in the _ini_ you will need to define it before the _ini_. You can either write the whole function above the _ini_ or just the reference, and then define it later. For readability, I usually just define the reference and then write the function below.
+Because this new update function is referenced in the `_ini_` you will need to define it before the `_ini_`. You can either write the whole function above the `_ini_` or just the reference, and then define it later. For readability, I usually just define the reference and then write the function below.
 
 Now that you’ve defined the function, make sure to assign this function to the item’s ._think_ value, replacing _default_weapon_think_.
-**self**._think_ = _(your new think function)_ ;
+**self** `.think = (your new think function);`
 
 If you still want the default reload code in your custom think, you can just copy the code in _default_weapon_think_ and past it into your new function. Other than that, the sky's the limit for adding behavior. To get the player entity in this function you can just call **self**._owner_.
 
