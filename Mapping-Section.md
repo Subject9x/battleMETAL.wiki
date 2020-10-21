@@ -7,7 +7,7 @@ Mapping gets its own entire sub section due to how large the info base is.
 * [Deploy Points](https://github.com/Subject9x/battleMETAL/wiki/Map-Deploy-Points-and-their-configuration)
 * [Trigger Logic and new API](https://github.com/Subject9x/battleMETAL/wiki/Mapping---Trigger-Logic-and-new-API.).
 * [Objectives](https://github.com/Subject9x/battleMETAL/wiki/Map-Objectives-and-event-binding)
-* Animatics
+* [Animatics](https://github.com/Subject9x/battleMETAL/wiki/Animatics-and-you)
 
 # Reference
 + Data Schemas
