@@ -8,6 +8,7 @@ Mapping gets its own entire sub section due to how large the info base is.
 * [Trigger Logic and new API](https://github.com/Subject9x/battleMETAL/wiki/Mapping---Trigger-Logic-and-new-API.).
 * [Objectives](https://github.com/Subject9x/battleMETAL/wiki/Map-Objectives-and-event-binding)
 * [Animatics](https://github.com/Subject9x/battleMETAL/wiki/Animatics-and-you)
+* [AI Setup](https://github.com/Subject9x/battleMETAL/wiki/AI-for-Mapping)
 
 # Reference
 + Data Schemas
