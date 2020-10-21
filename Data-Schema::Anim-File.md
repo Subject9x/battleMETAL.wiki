@@ -12,20 +12,26 @@ The files use the _.anim_ extension and are using a JSON-like format.
 
 the first object is always the meta-data header for the anim.
 
-  * _music_ : <string> path to a music file you want to play.
-  * _nomusic_ : <boolean 0 or 1> nomusic on _TRUE_ will stop all music playback for the duration of the animatic.
-  * _backimg_ : <string> path to an image that will be drawn behind every frame of the animatic.
-  * _trans_   : <float 0.1 - 1> the base alpha transparency of the entire animatic.
+  * `music` : _<string>_ path to a music file you want to play.
+  * `nomusic` : _<boolean 0 or 1>_ nomusic on _TRUE_ will stop all music playback for the duration of the animatic.
+  * `backimg` : _<string>_ path to an image that will be drawn behind every frame of the animatic.
+  * `trans`   : _<float 0.1 - 1>_ the base alpha transparency of the entire animatic.
 
 after this, each object is 1 frame of the animatic.
-  * _image_ : <string> path to file of image to be drawn.
-  * _pos_   : <vector 0.1 - 1> 2D position of frame expressed as %'s of screen width and height.
-  * _size_  : <vector 0.1 - 1> 2D size of frame expressed as %'s of screen width and height.
-  * _sound_ : <string> path to file of sound to be played on this frame, will overplay if frame is shorter than sound.
-  * _text_  : <string> a message in text, no line breaks, keep it short.
-  * _alpha_ : <float 0.1 - 1> the alpha level of the image being shown.
-  * _color_ : <vector 0.1-1> the color tint of the image being shown.
-  * _text_color_ : <vector 0.1 - 1> the color of the text.
-  * _time_  : <float> time in game seconds for frame to display.
+  * _image` : _<string>_ path to file of image to be drawn.
+  * `pos`   : _<vector 0.1 - 1>_ 2D position of frame expressed as %'s of screen width and height.
+  * `size`  : _<vector 0.1 - 1>_ 2D size of frame expressed as %'s of screen width and height.
+  * `sound` : _<string>_ path to file of sound to be played on this frame, will overplay if frame is shorter than sound.
+  * `text`  : _<string>_ a message in text, no line breaks, keep it short.
+  * `alpha` : _<float 0.1 - 1>_ the alpha level of the image being shown.
+  * `color` : _<vector 0.1-1>_ the color tint of the image being shown.
+  * `text_color` : _<vector 0.1 - 1>_ the color of the text.
+  * `time`  : _<float>_ time in game seconds for frame to display.
+  * `flags` : _<float>_ any number of the following *bitflags*
+   * 1 = `ANM_FLAG_FADE_IN` - add 2 seconds to frame total time to transition from 0 Alpha to `alpha` max.
+   * 2 = `ANM_FLAG_FADE_OUT` - add 2 seconds to frame total time to transition from `alpha` max to 0 Alpha.
+   * 4 = `ANM_FLAG_FADE_BOTH` - combines the two above flags into 1 for convenience.
+   * 8 = `ANM_FLAG_FULL_SCR` - ignores aspect ratio of display, and `size` of image to display image 
+   * 16 = `ANM_FLAG_CENTER` - centers the image to the center of the screen, accounting for aspect ratio.
 
 
