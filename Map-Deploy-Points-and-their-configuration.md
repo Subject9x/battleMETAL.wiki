@@ -7,12 +7,12 @@ _battleMETAL_ adjusts the game-flow of how _Quake_ lets the player spawn onto an
 ## Choose your point.
 
 To get a `map_deploy_point` to work correctly, the following fields must be filled out:
-* `.data_idx` - **required** must be unique to each entity and cannot be 0.
-* `.faction` - **required** faction ID can be 1, 2, or 3 _or_ 255 for 'ALL'. in Team Deathmatch games, the non-255 value takes priority.
-* `.angle` - _recommended_ the player will _face_ this direction when they spawn onto this deploy point.
-* `.spawnflags` - _optional_ you can filter this entity by `gamemode` type, removing it **if** the entity is not supposed to be available in a game mode.
-* `.isActive` - _optional_ a value of `0` will hide this point from the faction-matched players, and they cannot spawn to it.
-* `.targetname` - _optional_ if you have the deploy point start is `isActive == FALSE`, this is the way to activate it (isActive becomes `true`).
+* `data_idx` - **required** must be unique to each entity and cannot be 0.
+* `faction` - **required** faction ID can be 1, 2, or 3 _or_ 255 for 'ALL'. in Team Deathmatch games, the non-255 value takes priority.
+* `angle` - _recommended_ the player will _face_ this direction when they spawn onto this deploy point.
+* `spawnflags` - _optional_ you can filter this entity by `gamemode` type, removing it **if** the entity is not supposed to be available in a game mode.
+* `isActive` - _optional_ a value of `0` will hide this point from the faction-matched players, and they cannot spawn to it.
+* `targetname` - _optional_ if you have the deploy point start is `isActive == FALSE`, this is the way to activate it (isActive becomes `true`).
 
 Once you have configured these fields, make sure the position of the entity is good:
 * The bounding-box size of the entity is a little _larger_ than the _Monitor_ mech size, this helps you understand where a player can fit when spawning to the deploy point.
