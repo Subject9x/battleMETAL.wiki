@@ -6,19 +6,19 @@ Objectives are _optional_ to a functioning _battleMETAL_ map. Unlike the `map_mi
 ## ok but we want itemized todo lists!
 
 Getting objectives fully functional requires a few different pieces of the game to come together. The two biggest ones are:
-* `.msn` file that should accompany the map.
-* `.map` file itself.
+* `msn` file that should accompany the map.
+* `map` file itself.
 
 ### .map file first
 
 In your `.map` file, create a `map_objective` entity anywhere in the valid play area. Note the following fields
-   * `.data_idx` - **required** this must be unique to each version of the entity, and is _not_ faction specific!
-   * `.faction` - **required** must match the player's faction num in order for the player to see the objective on their client!
-   * `.targetname` - **required** use this to call the objective 
-   * `.isActive` - _optional_ - objectives are active _by default_ but you can set this to 0 (false) to hide it from the player initially.
-   * `.aState` - _optional_ - determines the 'type' of objective - Primary, Secondary, Tertiary, and sound playback.
-   * `.target` - _optional_ - allows you to trigger something new **after** the objective is triggered as `successful`.
-   * `.trigOnDeath` - _optional_ - if you want top fire a trigger when this objective is `failed`.
+   * `data_idx` - **required** this must be unique to each version of the entity, and is _not_ faction specific!
+   * `faction` - **required** must match the player's faction num in order for the player to see the objective on their client!
+   * `targetname` - **required** use this to call the objective 
+   * `isActive` - _optional_ - objectives are active _by default_ but you can set this to 0 (false) to hide it from the player initially.
+   * `aState` - _optional_ - determines the 'type' of objective - Primary, Secondary, Tertiary, and sound playback.
+   * `target` - _optional_ - allows you to trigger something new **after** the objective is triggered as `successful`.
+   * `trigOnDeath` - _optional_ - if you want top fire a trigger when this objective is `failed`.
 
 This ensures your objective data is wired into the game and map's logic. You can 'call' an objective through the normal `target`, `targetname`, `trigOn_*` setups. 
 
