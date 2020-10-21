@@ -39,4 +39,35 @@ Now type is a bit more flexible. In the grand tradition of mech games, units usu
 
 So the types give you a general idea of where these AI fit into combat scenarios.
 
-## Placement.
+## Placement
+As of this writing, AI has 2 specific placement methods that work and must be follow in order for the bots to function at all.
+* ai_node_tether
+* ai_node
+
+When placing _either_ type of node, it is strongly recommended that you place them as close to your floors as possible. 
+_Both_ nodes **do not** automatically drop to floor, they hover wherever they have been placed!
+
+for original _battleMETAL_ I used a practice of having nodes _slightly_ underneath the floor they were above.
+
+### Tether Nodes
+The basic way to place AI onto the map correctly. Simply drop a `ai_node_tether` entity in a place that bots can walk. This entity doesn't require any other fields.
+
+Next, place your `unit_*` entities _around_ the `ai_node_tether` using these rules.
+*  **any** AI entity must be able to draw a _direct_ line of sight to the nearest tether node, no obstructions!
+  * AI bots scan for the nearest tether node when they spawn into the map, and error-out if they can't get a Line of sight to one.
+
+and that's all for `ai_node_tether`. When the AI spawns in, it will grab the nearest one as its 'tether' node, and will walk back towards the node if it moves _out_ of node range for any reason.
+
+### Patrol Nodes
+the other slightly more complicated setup is setting patrol routes for bots.
+This uses the `ai_node` map entity.
+* Place any number of these entities on the map just like you would `ai_node_tether`.
+* `.targetname` - **required** used by AI to find nodes, and used by nodes to _link_ to other nodes.
+* `.target` - _optional_ can be other `ai_node` entities, or `empty`, when empty, the bot will reach this node and then treat it like an `ai_node_tether`.
+
+Now place your `unit_*` entities around these nodes just like `ai_node_tether`.
+**required** make sure _all_ `unit_*` that are to use these patrol nodes have `.target` match `.targetname` of their starting node.
+
+If you've done it correctly, when the bots spawn into your map, they will move towards their assigned nodes.
+
+_note_ what is not possible is for bots to switch between `ai_node_tether` and `ai_node`, once they're assigned one **or** the other then that is what they'll be for their entire lives.
