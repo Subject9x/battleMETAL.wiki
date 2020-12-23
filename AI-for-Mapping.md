@@ -88,15 +88,13 @@ Now for the slightly less annoying work.
   + it is also strongly advised to make a *final* map that has *no* `ai_node_path` entities because they take up space on the server.
 
 ### Patrol Nodes
-the other slightly more complicated setup is setting patrol routes for bots.
-This uses the `ai_node` map entity.
-* Place any number of these entities on the map just like you would `ai_node_tether`.
+AI can be setup to run on specified paths. This uses the `ai_node` map entity.
+* Place any number of these entities on the map just like you would `ai_node_path`.
+* make sure each `ai_node` is next to a `ai_node_path` - patrol nodes are 'meta data' that need a nodegraph to work.
 * `.targetname` - **required** used by AI to find nodes, and used by nodes to _link_ to other nodes.
-* `.target` - _optional_ can be other `ai_node` entities, or `empty`, when empty, the bot will reach this node and then treat it like an `ai_node_tether`.
+* `.target` - _optional_ can be other `ai_node` entities, or `empty`, when empty, the bot will reach this node and just hang out.
+* AI can mostly path to a node they can't reach, so AI don't *exactly* need to start right next to a node.
 
-Now place your `unit_*` entities around these nodes just like `ai_node_tether`.
 **required** make sure _all_ `unit_*` that are to use these patrol nodes have `.target` match `.targetname` of their starting node.
 
 If you've done it correctly, when the bots spawn into your map, they will move towards their assigned nodes.
-
-_note_ what is not possible is for bots to switch between `ai_node_tether` and `ai_node`, once they're assigned one **or** the other then that is what they'll be for their entire lives.
