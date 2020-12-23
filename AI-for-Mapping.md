@@ -41,24 +41,22 @@ Now type is a bit more flexible. In the grand tradition of mech games, units usu
 
 So the types give you a general idea of where these AI fit into combat scenarios.
 
-## Placement
-As of this writing, AI has 2 specific placement methods that work and must be follow in order for the bots to function at all.
-* ai_node_tether
-* ai_node
+### Nodegraph
+*release v1.0.4+*
+The biggest task for AI is setting up the nodegraph, without this however, your AI will just stand in place.
+The Nodegraph allows your AI to navigate the terrain semi-competently.
 
-When placing _either_ type of node, it is strongly recommended that you place them as close to your floors as possible. 
-_Both_ nodes **do not** automatically drop to floor, they hover wherever they have been placed!
+#### Filling out the graph
+To make the nodegraph, it is recommended you create a new `layer` in *Trenchbroom* just for these.
+Next, you place `ai_node_path` entities all over your map according to the following pattern:
+  1) Each `ai_node_path` entity has a **max** of *6* connections or *edges* to other nodes.
+     + 'edges' tell the AI which nodes are valid to try walking to when path-finding.
+  2) *max length of an edge* is *512 game units*.
+  3) When the engine generates `edges` for each node, the following items **block** an edge-connection:
+   
 
-for original _battleMETAL_ I used a practice of having nodes _slightly_ underneath the floor they were above.
 
-### Tether Nodes
-The basic way to place AI onto the map correctly. Simply drop a `ai_node_tether` entity in a place that bots can walk. This entity doesn't require any other fields.
 
-Next, place your `unit_*` entities _around_ the `ai_node_tether` using these rules.
-*  **any** AI entity must be able to draw a _direct_ line of sight to the nearest tether node, no obstructions!
-  * AI bots scan for the nearest tether node when they spawn into the map, and error-out if they can't get a Line of sight to one.
-
-and that's all for `ai_node_tether`. When the AI spawns in, it will grab the nearest one as its 'tether' node, and will walk back towards the node if it moves _out_ of node range for any reason.
 
 ### Patrol Nodes
 the other slightly more complicated setup is setting patrol routes for bots.
