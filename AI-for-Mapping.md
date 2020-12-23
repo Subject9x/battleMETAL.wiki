@@ -53,10 +53,39 @@ Next, you place `ai_node_path` entities all over your map according to the follo
      + 'edges' tell the AI which nodes are valid to try walking to when path-finding.
   2) *max length of an edge* is *512 game units*.
   3) When the engine generates `edges` for each node, the following items **block** an edge-connection:
-   
+     + `Brush` - *contents* = `MONSTER_CLIP`
+     + `Brush` - *contents* - `BOT_CLIP`
+     + `Entity` - `building_*` or `scenery_*` entities.
+     + `Entity` - `map_terrain`
+  4) nothing else will  block edge connections, so don't worry about AI placement too much, they won't block the nodegraph generation.
+  5) `angles` - the engine will test to make sure 2 nodes don't have a pitch difference greater than 45, this is a `slope-block` check
+     because AI cannot move up hills > 45 degrees.
 
+  If the `ai_node_path` placement satisfies the above conditions, the engine will link the 2 nodes together. 
+  
+  *note* `botclip` brushes are a great way to enforce AI paths, an example is putting them as walls on stairs/ramp.
+  *note* the engine **cannot** calculate paths for  elevators / trains at this time.
 
+  You must place valid `ai_node_path` entities *everywhere* on your map you want AI *to be able to go*.
 
+#### Generating the `.nodes` file.
+Now for the slightly less annoying work.
+1) Save a copy of your map, then build it the normal way, generating a `.bsp`.
+2) load this map up in `battleMETAL.exe` and go to it via console `map <your map`.
+3) switch `developer` mode on by using console command `developer 1` and then `restart` the map.
+4) you should see all your `ai_node_path` objects on the map as orbs.
+5) in the console, type `cmd m nodexprt` **then close the console**
+  + you should then see the console print out, line-by-line, the nodes being exported.
+  + this may take a while depending on how many nodes you placed.
+6) when this is done, you should fine the `.nodes` file over at (windows) `/user/<user>/Saved Games/battlemetal/metaldata/data/maps`
+7) plug that file into `/metaldata/data/maps/<your map>`
+8) `restart` your map.
+  + with `developer` you should see the `NODE_COUNT` in the console, and it should be > 0, indicating the file loaded.
+9) your AI should now be able to move around the map.
+
+**note** `.nodes` files, once generated, are *separate* from the map: 
+  + if you update the map, you might have to regenerate the nodes.
+  + it is also strongly advised to make a *final* map that has *no* `ai_node_path` entities because they take up space on the server.
 
 ### Patrol Nodes
 the other slightly more complicated setup is setting patrol routes for bots.
