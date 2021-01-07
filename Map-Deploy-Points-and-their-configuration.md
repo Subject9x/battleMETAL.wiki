@@ -7,7 +7,6 @@ _battleMETAL_ adjusts the game-flow of how _Quake_ lets the player spawn onto an
 ## Choose your point.
 
 To get a `map_deploy_point` to work correctly, the following fields must be filled out:
-* `data_idx` - **required** must be unique to each entity and cannot be 0.
 * `faction` - **required** faction ID can be 1, 2, or 3 _or_ 255 for 'ALL'. in Team Deathmatch games, the non-255 value takes priority.
 * `angle` - _recommended_ the player will _face_ this direction when they spawn onto this deploy point.
 * `spawnflags` - _optional_ you can filter this entity by `gamemode` type, removing it **if** the entity is not supposed to be available in a game mode.
