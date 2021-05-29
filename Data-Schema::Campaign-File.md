@@ -1,5 +1,5 @@
 Campaign Files are how new campaigns are added to the _main menu_ system in _menu.dat_
-the files must be housed in `id1/data/campaigns` and appear in the list in alphabetical order of filename.
+the files must be housed in `metaldata/data/campaigns` and appear in the list in alphabetical order of filename.
 This allows you to add your own map campaigns without having to recompile any code.
 
 ***
