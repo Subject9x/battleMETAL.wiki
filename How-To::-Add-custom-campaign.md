@@ -15,5 +15,5 @@ When you open the `Campaign` menu the system scans the ``data/campaigns/`` folde
 that's just about it, make sure the `map` field points to a map that exists in `id1/maps/` and you should be all set.
 
 ## Campaign end
-The last map in your campaign should have the usual `map_mission_end` entity. Leave the `map` field of this entity blank, and the game will automatically take the player *back* to the Main Menu system.
+see Campaign File schema, basically use a "*" in the map-listing line for the end map.
 
