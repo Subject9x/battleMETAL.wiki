@@ -23,7 +23,7 @@ the specific map files in the campaign are then listed out using the following s
 
 ### Newgame+ tokens
 To mark the actual "first" playable mission in the game, and to mark the "last" playable map, use the following tokens
-  * + : for campaign first map.
-  * * : for campaign end map.
+  * "+" : for campaign first map.
+  * "*" : for campaign end map.
 The reason for this is to account for animaticOnly maps that will not save to the player save file.
   * example: o3m6:credits|none|* (this marks an 'end' map to the campaign). 
