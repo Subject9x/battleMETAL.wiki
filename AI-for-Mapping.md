@@ -24,6 +24,8 @@ There are 5 vehicles and 3 mechs in regular _battleMETAL_.
 
 #### Mechs
   * _Balaket_ - light mech.
+  * _Warden_ - light mech.
+  * _Sapper_ - medium mech.
   * _Matok_ - medium mech.
   * _Monitor_ - heavy mech.
 
